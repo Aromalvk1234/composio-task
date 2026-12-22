@@ -1,0 +1,707 @@
+{
+  "oauth_support": "yes",
+  "tagline": "Customer data, email, and SMS marketing automation platform",
+  "console_url": "https://www.klaviyo.com/manage-apps",
+  "docs_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Only owner, admin, and manager roles can create OAuth apps in Klaviyo.",
+      "source_url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app.md",
+      "as_of": "2025-07-29",
+      "quote": "Note that only owner, admin, and manager roles can create OAuth apps in Klaviyo.",
+      "source_title": "Create a public OAuth app",
+      "status": "documented"
+    },
+    {
+      "id": "c2",
+      "text": "The accounts:read scope is required by default and cannot be removed.",
+      "source_url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app.md",
+      "as_of": "2025-07-29",
+      "quote": "Note that `accounts:read` is required by default and must remain in your scopes list.",
+      "source_title": "Create a public OAuth app",
+      "status": "documented"
+    },
+    {
+      "id": "c3",
+      "text": "App type (account-managed or user-managed) is permanent and cannot be changed after creation.",
+      "source_url": "https://developers.klaviyo.com/en/docs/user_scoped_apps",
+      "as_of": "2026-12-09",
+      "quote": "You can't change an app's type after creation, and you can't convert an existing app to user-managed.",
+      "source_title": "Build a user-managed app",
+      "status": "documented"
+    },
+    {
+      "id": "c4",
+      "text": "For user-managed apps, an account admin must allowlist the app before anyone can install it.",
+      "source_url": "https://developers.klaviyo.com/en/docs/user_scoped_apps",
+      "as_of": "2026-12-09",
+      "quote": "An admin must add your app to the account's allowlist before anyone can install it, whatever their role.",
+      "source_title": "Build a user-managed app",
+      "status": "documented"
+    },
+    {
+      "id": "c5",
+      "text": "Published user-managed apps require a change proposal for Klaviyo to review before changing scopes.",
+      "source_url": "https://developers.klaviyo.com/en/docs/user_scoped_apps",
+      "as_of": "2026-12-09",
+      "quote": "To change scopes on a published app, submit a change proposal for Klaviyo to review.",
+      "source_title": "Build a user-managed app",
+      "status": "documented"
+    },
+    {
+      "id": "c6",
+      "text": "User-managed apps are intended for apps that act as an individual, such as AI agents and MCP clients.",
+      "source_url": "https://developers.klaviyo.com/en/docs/user_scoped_apps",
+      "as_of": "2026-12-09",
+      "quote": "Your app acts as an individual and must respect their Klaviyo permissions (for example, agents, MCP clients, or anything that writes on a person's behalf).",
+      "source_title": "Build a user-managed app",
+      "status": "documented"
+    },
+    {
+      "id": "c7",
+      "text": "Test accounts run in the same production environment as regular Klaviyo accounts rather than a separate sandbox.",
+      "source_url": "https://developers.klaviyo.com/en/docs/create_a_test_account.md",
+      "as_of": "2026-12-17",
+      "quote": "A test account is a regular Klaviyo account with a test label. It runs in the same production environment as any other Klaviyo account",
+      "source_title": "Create a test account",
+      "status": "documented"
+    },
+    {
+      "id": "c8",
+      "text": "Every new Klaviyo account starts on the free plan.",
+      "source_url": "https://developers.klaviyo.com/en/docs/klaviyo_stripe_projects_context.md",
+      "as_of": "2026-07-08",
+      "quote": "Every account starts on the free plan and grows into paid tiers as volume increases.",
+      "source_title": "Klaviyo Stripe Projects Agent Context",
+      "status": "documented"
+    },
+    {
+      "id": "c9",
+      "text": "Since 31 March 2025, Klaviyo blocks OAuth token and revoke requests sent to www.klaviyo.com.",
+      "source_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "as_of": "2026-12-17",
+      "quote": "On March 31, 2025, Klaviyo started blocking all OAuth _token_ traffic (`oauth/token` and `oauth/revoke`) routed through `www.klaviyo.com`.",
+      "source_title": "Make API calls using OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c10",
+      "text": "PKCE is mandatory for both public and confidential OAuth clients.",
+      "source_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "as_of": "2026-12-17",
+      "quote": "Klaviyo requires [PKCE](https://www.oauth.com/oauth2-servers/pkce/) for both public and confidential client types.",
+      "source_title": "Make API calls using OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c11",
+      "text": "Access tokens last 1 hour by default, subject to change.",
+      "source_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "as_of": "2026-12-17",
+      "quote": "Access tokens are valid for 1 hour (this is subject to change). Rely on the `expires_in` returned by `/token`.",
+      "source_title": "Make API calls using OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c12",
+      "text": "Refresh tokens are revoked after 90 days of inactivity.",
+      "source_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "as_of": "2026-12-17",
+      "quote": "If a refresh token is not used after 90 days, it is revoked.",
+      "source_title": "Make API calls using OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c13",
+      "text": "The refresh token flow is limited to 10 calls per minute.",
+      "source_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "as_of": "2026-12-17",
+      "quote": "Refresh token can only be called 10 times per minute maximum.",
+      "source_title": "Make API calls using OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c14",
+      "text": "Apps do not need to be listed or reviewed before sharing the OAuth install URL with customers.",
+      "source_url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+      "as_of": "2026-12-17",
+      "quote": "Your app does not have to be listed to share and use your installation URL with customers.",
+      "source_title": "Make API calls using OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c15",
+      "text": "Authorization codes expire after 5 minutes.",
+      "source_url": "https://developers.klaviyo.com/en/docs/handle_your_apps_oauth_flow.md",
+      "as_of": "2026-09-02",
+      "quote": "The user leaves the OAuth page and returns to install your app after the authorization code has expired (after 5 minutes).",
+      "source_title": "Handle your app's OAuth flow",
+      "status": "documented"
+    },
+    {
+      "id": "c16",
+      "text": "Submitting for App Marketplace review requires at least 5 active customer installs with live API activity.",
+      "source_url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review.md",
+      "as_of": "2026-11-06",
+      "quote": "Your app must have at least 5 active customer installs for submission. These must be real customer accounts with live API activity",
+      "source_title": "Submit your app for review",
+      "status": "documented"
+    },
+    {
+      "id": "c17",
+      "text": "Unreviewed apps show an installation warning to users during OAuth consent.",
+      "source_url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review.md",
+      "as_of": "2026-11-06",
+      "quote": "users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo.",
+      "source_title": "Submit your app for review",
+      "status": "documented"
+    },
+    {
+      "id": "c18",
+      "text": "Every unique app submitted to the App Marketplace requires a security assessment form.",
+      "source_url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review.md",
+      "as_of": "2026-11-06",
+      "quote": "The security form must be submitted for each unique app your company submits.",
+      "source_title": "Submit your app for review",
+      "status": "documented"
+    },
+    {
+      "id": "c19",
+      "text": "App listing security requirements mandate retaining audit logs for at least 365 days.",
+      "source_url": "https://developers.klaviyo.com/en/docs/klaviyo_app_listing_requirements.md",
+      "as_of": "2026-04-17",
+      "quote": "Logs must be retained for a minimum of 365 days.",
+      "source_title": "Klaviyo app listing requirements",
+      "status": "documented"
+    },
+    {
+      "id": "c20",
+      "text": "The Technology Partner Agreement applies to either an individual or a legal entity.",
+      "source_url": "https://www.klaviyo.com/legal/technology-partner-agreement",
+      "as_of": "2025-11-13",
+      "quote": "and you or the legal entity entering into this Agreement",
+      "source_title": "Partner Program Agreement: Technology Partners - Klaviyo",
+      "status": "documented"
+    },
+    {
+      "id": "c21",
+      "text": "As of 2 October 2026, a Klaviyo community manager reported app reviews were temporarily on hold while updating the process.",
+      "source_url": "https://community.klaviyo.com/accounts-and-settings-2/title-oauth-app-pending-review-for-over-a-month-has-anyone-experienced-this-19822",
+      "as_of": "2026-10-02",
+      "quote": "Klaviyo has also shared that app reviews are temporarily on hold while the review process is being updated.",
+      "source_title": "Title: OAuth app pending review for over a month. Has anyone experienced this? | Klaviyo Community",
+      "status": "reported"
+    },
+    {
+      "id": "c22",
+      "text": "Klaviyo does not publish a timeline for App Marketplace review.",
+      "source_url": "https://community.klaviyo.com/accounts-and-settings-2/title-oauth-app-pending-review-for-over-a-month-has-anyone-experienced-this-19822",
+      "as_of": "2026-10-02",
+      "quote": "there isn’t currently a published review timeline.",
+      "source_title": "Title: OAuth app pending review for over a month. Has anyone experienced this? | Klaviyo Community",
+      "status": "reported"
+    },
+    {
+      "id": "c23",
+      "text": "Each installed OAuth app gets its own per-account rate limit quota separate from private API keys.",
+      "source_url": "https://developers.klaviyo.com/en/docs/rate_limits_and_error_handling.md",
+      "as_of": "2026-10-13",
+      "quote": "OAuth apps receive their own rate limit quota per installed app instance (i.e., per account per app)",
+      "source_title": "Rate limits, status codes, and errors",
+      "status": "documented"
+    },
+    {
+      "id": "c24",
+      "text": "The scope-update guide says published Marketplace apps update automatically without resubmission.",
+      "source_url": "https://developers.klaviyo.com/en/docs/update_your_oauth_scopes.md",
+      "as_of": "2026-09-02",
+      "quote": "Apps published on Klaviyo’s App Marketplace will update automatically when scopes are updated, so no resubmission is required.",
+      "source_title": "Update your OAuth scopes",
+      "status": "documented"
+    },
+    {
+      "id": "c25",
+      "text": "The Conversations API requires both an OAuth app and separate account-level feature enablement.",
+      "source_url": "https://developers.klaviyo.com/en/docs/changelog_.md",
+      "as_of": "2026-12-18",
+      "quote": "The Conversations API requires an **OAuth application** and account-level feature enablement.",
+      "source_title": "Changelog",
+      "status": "documented"
+    }
+  ],
+  "verdict": {
+    "difficulty": "moderate",
+    "headline": "You can connect real customers immediately with a warning screen, but Marketplace review was reported on hold as of 2 October 2026.",
+    "hands_on": "2–4 hours",
+    "public_effort": "2–5 days",
+    "wait": "Not published (reviews reported on hold as of 2 October 2026).",
+    "cost": "Free to build. Any listing or partner fee is not confirmed",
+    "individual": "limited",
+    "individual_note": "Legal terms allow individuals, but review forms and 365-day logging and security rules assume an organization.",
+    "evidence": [
+      "c1",
+      "c8",
+      "c14",
+      "c16",
+      "c17",
+      "c19",
+      "c20",
+      "c21",
+      "c22"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "just_me",
+      "access": "open",
+      "summary": "Anyone with an Owner, Admin, or Manager role on a free Klaviyo account can create an OAuth app and connect immediately. Test accounts run inside production with free-plan limits.",
+      "to_get_here": "Create a free Klaviyo account and register a draft OAuth app on the Manage apps page.",
+      "evidence": [
+        "c1",
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "stage": "test_users",
+      "access": "open",
+      "summary": "You can share your OAuth install URL with real customers before any review, with no published install cap. Users see an unreviewed-app warning, and user-managed apps require an admin to allowlist them first.",
+      "to_get_here": "Implement the PKCE authorization code flow, allowlist your redirect URLs, and share the install URL.",
+      "evidence": [
+        "c4",
+        "c10",
+        "c14",
+        "c17"
+      ]
+    },
+    {
+      "stage": "public",
+      "access": "gated",
+      "summary": "Public App Marketplace listing removes the warning screen and enables discovery. Requires 5 active customer installs, legal and security forms, and review; as of 2 October 2026, reviews were reported temporarily on hold.",
+      "to_get_here": "Collect 5 active customer installs, complete the testing Google Doc and registration and security forms, then submit for review.",
+      "evidence": [
+        "c16",
+        "c17",
+        "c18",
+        "c19",
+        "c21",
+        "c22"
+      ]
+    }
+  ],
+  "prerequisites": [
+    {
+      "item": "Klaviyo account with Owner, Admin, or Manager role",
+      "why": "Required to create an OAuth app at the just_me stage.",
+      "evidence": [
+        "c1",
+        "c8"
+      ]
+    },
+    {
+      "item": "Public HTTPS redirect URL and server backend",
+      "why": "Needed to handle the OAuth callback and keep client_secret off the browser at all stages.",
+      "evidence": [
+        "c9",
+        "c10"
+      ]
+    },
+    {
+      "item": "5 real customer installs with live API activity",
+      "why": "Mandatory before submitting for App Marketplace review at the public stage; test accounts do not count.",
+      "evidence": [
+        "c16"
+      ]
+    },
+    {
+      "item": "Company website, Terms of Service, Privacy Policy, and support contact",
+      "why": "Required in the App Marketplace listing submission at the public stage.",
+      "evidence": [
+        "c18"
+      ]
+    },
+    {
+      "item": "Security controls including MFA, encrypted secrets store, and 365-day logs",
+      "why": "Checked via the per-app security assessment form at the public stage.",
+      "evidence": [
+        "c18",
+        "c19"
+      ]
+    },
+    {
+      "item": "Google Doc copy of Klaviyo's testing requirements template",
+      "why": "Required at the public stage with Commenter access shared with app.marketplace@klaviyo.com.",
+      "evidence": [
+        "c16"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Decide between account-managed and user-managed app type",
+      "detail": "Choose user-managed if your AI agent or MCP client acts as individual users and must respect per-user Klaviyo permissions. Choose account-managed for a single shared company connection. You cannot change this after creating the app.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Product decision cannot be reversed after creation.",
+      "done_when": "You have picked account-managed or user-managed before clicking Create app.",
+      "evidence": [
+        "c3",
+        "c6"
+      ]
+    },
+    {
+      "title": "Create a free Klaviyo account and optional test account",
+      "detail": "Sign up on klaviyo.com (every new account starts on the free plan). To isolate testing, open Settings > General > Personal > Create a new account to add a linked test account running in production.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Account creation requires email, phone, and login credentials.",
+      "done_when": "You can log in with an Owner, Admin, or Manager role.",
+      "evidence": [
+        "c1",
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "title": "Register the OAuth app in Manage apps",
+      "detail": "Go to https://www.klaviyo.com/manage-apps and select Create app. Name the app, select the app type (providing a rationale up to 1,000 characters if user-managed), and copy the client ID and client secret immediately since the secret is only shown once.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Requires authenticated dashboard session and securely saving the secret.",
+      "done_when": "You have stored client_id and client_secret in a secrets manager or env vars.",
+      "evidence": [
+        "c1",
+        "c3"
+      ]
+    },
+    {
+      "title": "Configure minimal scopes and redirect URLs",
+      "detail": "In the app settings, enter a space-separated list of only the scopes your app needs, keeping accounts:read in place. For user-managed apps, mark non-essential scopes as optional. Add your exact callback URL(s) under Redirect URLs and click Save.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Agent maps endpoints to minimal scopes; you paste and save.",
+      "done_when": "Scopes and redirect URLs are saved on the draft app.",
+      "evidence": [
+        "c2"
+      ]
+    },
+    {
+      "title": "Implement OAuth authorization code flow with PKCE",
+      "detail": "Build an install route that generates a unique S256 code_verifier and code_challenge plus state, redirecting to https://www.klaviyo.com/oauth/authorize. Build a callback route that exchanges the code at https://a.klaviyo.com/oauth/token using Basic auth and stores encrypted access and refresh tokens. Never send token or revoke calls to www.klaviyo.com.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Pure backend code implementation and token storage.",
+      "done_when": "Your app receives an access_token, refresh_token, and expires_in from a.klaviyo.com.",
+      "evidence": [
+        "c9",
+        "c10",
+        "c11"
+      ]
+    },
+    {
+      "title": "Add refresh, revocation, and uninstall handling",
+      "detail": "Refresh expired 1-hour access tokens at https://a.klaviyo.com/oauth/token (max 10 calls/min). Handle 400 invalid_grant errors by prompting reconnect (refresh tokens expire after 90 days unused). Add an in-app disconnect button that calls https://a.klaviyo.com/oauth/revoke with the refresh token.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Token lifecycle code and disconnect endpoint.",
+      "done_when": "Disconnected installs revoke cleanly and expired tokens refresh without errors.",
+      "evidence": [
+        "c11",
+        "c12",
+        "c13",
+        "c15"
+      ]
+    },
+    {
+      "title": "Test end-to-end and share install URL with 5 pilot customers",
+      "detail": "Test connecting from both your app and Klaviyo subdomains on your test account. Then share the OAuth install URL with at least 5 real customer accounts so they install and generate live API traffic. If user-managed, tell each customer's admin to approve the app in Integrations > Approved apps first.",
+      "phase": "test",
+      "who": "together",
+      "who_note": "Agent checks flows and logs; you recruit pilot customers.",
+      "done_when": "Five real customer accounts have active installs with live API calls.",
+      "evidence": [
+        "c4",
+        "c14",
+        "c16",
+        "c17"
+      ]
+    },
+    {
+      "title": "Complete testing doc, listing metadata, and legal/security forms",
+      "detail": "Copy Klaviyo's testing requirements Google Doc template, add workflow steps, endpoints, scopes, architecture diagram, and demo video, and share Commenter access with app.marketplace@klaviyo.com. Fill out Authentication, Company details, and App listing tabs in manage-apps. Submit the Integration registration form (once per company) and Security form (once per app).",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent drafts testing doc and listing copy; you sign legal and security forms.",
+      "done_when": "All tabs, Google Doc, registration form, and security form are complete.",
+      "evidence": [
+        "c16",
+        "c18",
+        "c19",
+        "c20"
+      ]
+    },
+    {
+      "title": "Submit the app for Marketplace review",
+      "detail": "In https://www.klaviyo.com/manage-apps, open your app and click Submit. Confirm the status updates to Submitted for review and allowlist app.marketplace@klaviyo.com in your email provider. Do not email passwords; invite that address to your test account if needed.",
+      "phase": "go_public",
+      "who": "you",
+      "who_note": "Final formal submission and granting reviewer test access.",
+      "done_when": "App status reads Submitted for review in Manage apps.",
+      "evidence": [
+        "c16",
+        "c21",
+        "c22"
+      ]
+    }
+  ],
+  "oauth": {
+    "authorize_url": "https://www.klaviyo.com/oauth/authorize",
+    "token_url": "https://a.klaviyo.com/oauth/token",
+    "pkce": "Required (S256) for both public and confidential clients; unique code_verifier (43-128 chars) per authorization request.",
+    "tokens": "Authorization codes expire in 5 minutes. Access tokens are ES256 JWTs valid for 1 hour (use expires_in). Refresh tokens stay valid until uninstalled or revoked after 90 days of inactivity; max 10 refresh calls/minute. Revoke refresh tokens at https://a.klaviyo.com/oauth/revoke.",
+    "redirect_rules": "Exact match against allowlisted Redirect URLs in manage-apps. Apps must support installation from both klaviyo.com and any subdomain of klaviyo.com.",
+    "scopes": "Smallest useful scope is accounts:read (always required). User-managed apps support optional scopes so roles with fewer permissions can still install. Conversations API requires OAuth plus separate feature enablement.",
+    "evidence": [
+      "c2",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c15",
+      "c25"
+    ]
+  },
+  "blockers": [
+    {
+      "problem": "App Marketplace review appears paused with no published wait time.",
+      "why": "As of 2 October 2026, Klaviyo reported app reviews were temporarily on hold while updating the review process, with no published timeline.",
+      "next": "Keep onboarding customers directly via your OAuth install URL (expect the unreviewed warning) and watch email from app.marketplace@klaviyo.com after submitting.",
+      "evidence": [
+        "c14",
+        "c17",
+        "c21",
+        "c22"
+      ]
+    },
+    {
+      "problem": "Cannot reach the 5-install prerequisite before launching publicly.",
+      "why": "Test accounts and developer-affiliated accounts do not count toward the 5 active customer installs required for review submission.",
+      "next": "Onboard at least 5 real customer accounts using your unreviewed OAuth install URL and verify live production API calls before submitting.",
+      "evidence": [
+        "c14",
+        "c16"
+      ]
+    },
+    {
+      "problem": "Users see 'An account admin needs to approve this app' on user-managed apps.",
+      "why": "User-managed apps require an admin to add the app to Integrations > Approved apps before anyone, including Owners, can connect, with no in-product request flow.",
+      "next": "Include clear instructions asking the customer's admin to approve your app in Integrations > Approved apps first, and note that removing it disconnects all users.",
+      "evidence": [
+        "c4"
+      ]
+    },
+    {
+      "problem": "Token exchange or refresh fails on www.klaviyo.com.",
+      "why": "Since 31 March 2025, Klaviyo blocks all oauth/token and oauth/revoke traffic routed through www.klaviyo.com.",
+      "next": "Route authorization to www.klaviyo.com/oauth/authorize, and send all token and revoke POST requests to a.klaviyo.com.",
+      "evidence": [
+        "c9"
+      ]
+    },
+    {
+      "problem": "Review rejected for missing in-app disconnect or excessive scopes.",
+      "why": "Klaviyo rejects apps lacking a clear in-app disconnect button that revokes tokens on both ends, or requesting unused scopes.",
+      "next": "Audit every requested scope against actual API calls, add a visible disconnect button calling /oauth/revoke, and use the testing doc template.",
+      "evidence": [
+        "c2",
+        "c18"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "question": "Has the temporary hold on App Marketplace reviews reported on 2 October 2026 ended as of December 2026?",
+      "find_out": "Check the Klaviyo Developer Community forum or ask app.marketplace@klaviyo.com after submitting."
+    },
+    {
+      "question": "What is the typical review turnaround time once reviews reopen?",
+      "find_out": "No SLA is published; monitor recent threads in community.klaviyo.com."
+    },
+    {
+      "question": "Do scope changes on published account-managed apps still apply automatically, or do they now require a change proposal like user-managed apps?",
+      "find_out": "The September 2026 scope-update doc says automatic; the December 2026 user-managed doc requires a change proposal. Test on your app or confirm with app.marketplace@klaviyo.com."
+    },
+    {
+      "question": "Can an individual without a registered company pass the Marketplace security and partner review?",
+      "find_out": "The partner agreement permits individuals, but review forms expect company info and enterprise security controls; ask app.marketplace@klaviyo.com before investing in review prep."
+    },
+    {
+      "question": "Are there any fees in the K:Partners Program Guide?",
+      "find_out": "Review the Program Guide once granted Partner Portal access after registering."
+    },
+    {
+      "question": "What is the exact daily limit on creating new Klaviyo test accounts?",
+      "find_out": "Not published; create one test account from Settings > General > Personal to verify."
+    }
+  ],
+  "slug": "klaviyo",
+  "name": "Klaviyo",
+  "website": "https://www.klaviyo.com",
+  "note": "",
+  "official_domains": [
+    "klaviyo.com",
+    "www.klaviyo.com",
+    "developers.klaviyo.com",
+    "help.klaviyo.com",
+    "community.klaviyo.com"
+  ],
+  "composio": {
+    "managed": false,
+    "url": "https://docs.composio.dev/toolkits/klaviyo",
+    "name": "Klaviyo"
+  },
+  "second_check": {
+    "ran": true,
+    "corrections": [
+      {
+        "before": "Conversations API requires OAuth plus separate feature enablement; Bulk Export APIs are invite-only beta.",
+        "after": "Conversations API requires OAuth plus separate feature enablement.",
+        "reason": "The claims do not mention Bulk Export APIs being an invite-only beta."
+      }
+    ]
+  },
+  "tests": [
+    {
+      "date": "2026-12-22",
+      "by": "agent",
+      "what": "Sent a request with a made-up client ID to the sign-in address",
+      "result": "The sign-in address responds (HTTP 200)",
+      "ok": true
+    }
+  ],
+  "research": {
+    "pages": [
+      {
+        "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app.md",
+        "title": "Create a public OAuth app"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/migrate_to_oauth_from_private_key_authentication.md",
+        "title": "Migrate to OAuth from private key authentication"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+        "title": "Create a public OAuth app"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/v2026-01-15/docs/create_a_public_oauth_app",
+        "title": "Create a public OAuth app"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/user_scoped_apps",
+        "title": "Build a user-managed app"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs.md",
+        "title": "Developer guides"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/pass_your_app_review.md",
+        "title": "Pass your app review"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/handle_your_apps_oauth_flow.md",
+        "title": "Handle your app's OAuth flow"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/create_a_test_account.md",
+        "title": "Create a test account"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/klaviyo_app_listing_requirements.md",
+        "title": "Klaviyo app listing requirements"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/authenticate_.md",
+        "title": "Authenticate API requests"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review.md",
+        "title": "Submit your app for review"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/set_up_oauth.md",
+        "title": "Make API calls using OAuth"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/build_your_integration.md",
+        "title": "Join the Klaviyo ecosystem"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/update_your_oauth_scopes.md",
+        "title": "Update your OAuth scopes"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/changelog_.md",
+        "title": "Changelog"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/rate_limits_and_error_handling.md",
+        "title": "Rate limits, status codes, and errors"
+      },
+      {
+        "url": "https://www.klaviyo.com/legal/technology-partner-agreement",
+        "title": "Partner Program Agreement: Technology Partners - Klaviyo"
+      },
+      {
+        "url": "https://community.klaviyo.com/accounts-and-settings-2/title-oauth-app-pending-review-for-over-a-month-has-anyone-experienced-this-19822",
+        "title": "Title: OAuth app pending review for over a month. Has anyone experienced this? | Klaviyo Community"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/klaviyo_stripe_projects_context.md",
+        "title": "Klaviyo Stripe Projects Agent Context"
+      },
+      {
+        "url": "https://help.klaviyo.com/hc/en-us/articles/58821177600027.md",
+        "title": "How to approve and manage user-managed apps"
+      },
+      {
+        "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server.md",
+        "title": "Klaviyo MCP server"
+      }
+    ],
+    "unreadable": [],
+    "searches": 7
+  },
+  "generated": {
+    "date": "2026-12-22",
+    "seconds": 215,
+    "model": "gemini-helium",
+    "usage": {
+      "input": 457531,
+      "cached": 78586,
+      "output": 17916,
+      "calls": 9
+    },
+    "checked": {
+      "documented": 23,
+      "reported": 2,
+      "unconfirmed": 0
+    }
+  },
+  "review": {
+    "date": "2026-12-22",
+    "findings": [
+      {
+        "kind": "Corrected",
+        "text": "The guide said listing was free while also listing partner fees as unknown. It now says the fee is not confirmed."
+      },
+      {
+        "kind": "Could not verify",
+        "text": "Whether marketplace reviews, reported on hold on 2 October 2026, have started again."
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "oauth-guides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-backed guides for getting an OAuth app set up and approved, plus an agent that writes new ones live.",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "generate": "node scripts/generate.js",
+    "sync-directory": "node scripts/sync-directory.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0"
+  }
+}

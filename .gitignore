@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/cache/
+*.log
+
+# Local tool settings
+.claude/
+
+# Design export; the site itself is in src/ and public/
+*redesign*.html

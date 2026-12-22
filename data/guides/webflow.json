@@ -1,0 +1,786 @@
+{
+  "oauth_support": "yes",
+  "tagline": "Website builder and CMS with a marketplace for third-party apps.",
+  "console_url": "https://webflow.com/dashboard/workspaces",
+  "docs_url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "You create the app in Workspace settings, on the Apps & Integrations tab, in the App Development section.",
+      "source_url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+      "as_of": "",
+      "quote": "From the Settings menu on the left sidebar, select the Apps & Integrations tab.",
+      "source_title": "Register an App | Webflow Developer Documentation",
+      "status": "documented"
+    },
+    {
+      "id": "c2",
+      "text": "Only Workspace admins can create apps, see client secrets, upload bundles or change app settings.",
+      "source_url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+      "as_of": "",
+      "quote": "Only Workspace admins can create Apps, view client secrets, upload bundles, and modify App settings.",
+      "source_title": "Register an App | Webflow Developer Documentation",
+      "status": "documented"
+    },
+    {
+      "id": "c3",
+      "text": "A Data Client app needs a valid HTTPS redirect URI, entered at registration and editable later.",
+      "source_url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+      "as_of": "",
+      "quote": "Enter a valid HTTPS URL to direct users to after they authorize your App for their site.",
+      "source_title": "Register an App | Webflow Developer Documentation",
+      "status": "documented"
+    },
+    {
+      "id": "c4",
+      "text": "By default, people outside your Workspace cannot install your app until it is approved and published in the Marketplace.",
+      "source_url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+      "as_of": "",
+      "quote": "By default, external users can't install your App until it's approved and published in the Webflow Marketplace.",
+      "source_title": "Register an App | Webflow Developer Documentation",
+      "status": "documented"
+    },
+    {
+      "id": "c5",
+      "text": "Before launch you can ask Webflow support to add up to 5 test users, identified by their Webflow emails.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace/overview.md",
+      "as_of": "",
+      "quote": "Request to add up to 5 test users at support.webflow.com with their Webflow emails.",
+      "source_title": "Overview",
+      "status": "documented"
+    },
+    {
+      "id": "c6",
+      "text": "The developer workspace plan is free of charge; site plans bought inside it are billed normally.",
+      "source_url": "https://developers.webflow.com/data/docs/developer-workspace.md",
+      "as_of": "",
+      "quote": "The App Developer Workspace Plan is free of charge.",
+      "source_title": "Developer workspace plan",
+      "status": "documented"
+    },
+    {
+      "id": "c7",
+      "text": "To create a developer workspace your account must be at least 14 days old, have a verified email, 2FA on and some activity.",
+      "source_url": "https://developers.webflow.com/data/docs/developer-workspace.md",
+      "as_of": "",
+      "quote": "Is at least 14 days old.",
+      "source_title": "Developer workspace plan",
+      "status": "documented"
+    },
+    {
+      "id": "c8",
+      "text": "The developer workspace plan cannot publish sites to production or export code.",
+      "source_url": "https://developers.webflow.com/data/docs/developer-workspace.md",
+      "as_of": "",
+      "quote": "This plan does not allow for publishing sites to production or exporting code.",
+      "source_title": "Developer workspace plan",
+      "status": "documented"
+    },
+    {
+      "id": "c9",
+      "text": "Going over the rate limit returns HTTP 429, and the Retry-After header is typically about 60 seconds.",
+      "source_url": "https://developers.webflow.com/data/reference/rate-limits.md",
+      "as_of": "",
+      "quote": "the Retry-After header will tell you how long to wait before attempting new requests—typically, this reset time is 60 seconds",
+      "source_title": "Rate Limits",
+      "status": "documented"
+    },
+    {
+      "id": "c10",
+      "text": "The authorization URL is https://webflow.com/oauth/authorize, and you can build it by hand instead of with an SDK.",
+      "source_url": "https://developers.webflow.com/data/reference/oauth-app.mdx",
+      "as_of": "",
+      "quote": "If you prefer not to use the SDKs, you can manually construct the authorization link",
+      "source_title": "OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c11",
+      "text": "You exchange the authorization code for an access token at POST https://api.webflow.com/oauth/access_token with client_id, client_secret and code.",
+      "source_url": "https://developers.webflow.com/data/reference/oauth-app.mdx",
+      "as_of": "",
+      "quote": "Now that you have the authorization code you can exchange it for an access token.",
+      "source_title": "OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c12",
+      "text": "The authorization code is single-use and valid for 15 minutes.",
+      "source_url": "https://developers.webflow.com/data/reference/oauth-app.mdx",
+      "as_of": "",
+      "quote": "A single-use authorization code that you'll exchange for an access token. This code is only valid for 15 minutes.",
+      "source_title": "OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c13",
+      "text": "Send a unique state parameter on every authorization request and check it before exchanging the code.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+      "as_of": "",
+      "quote": "Include a unique state parameter on every OAuth authorization request and verify the returned value before exchanging the authorization code.",
+      "source_title": "Marketplace Guidelines",
+      "status": "documented"
+    },
+    {
+      "id": "c14",
+      "text": "The redirect URI in the OAuth flow must exactly match the one registered in the app settings.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+      "as_of": "",
+      "quote": "The redirect URI used in your OAuth flow must exactly match the redirect URI registered in your App's settings.",
+      "source_title": "Marketplace Guidelines",
+      "status": "documented"
+    },
+    {
+      "id": "c15",
+      "text": "Every endpoint your app contacts or serves, including OAuth redirect URIs and webhook receivers, must use HTTPS.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+      "as_of": "",
+      "quote": "Every endpoint your App contacts or serves — outbound requests, OAuth redirect URIs, webhook receivers, embedded URLs, and backend APIs — must use HTTPS.",
+      "source_title": "Marketplace Guidelines",
+      "status": "documented"
+    },
+    {
+      "id": "c16",
+      "text": "Store OAuth tokens server-side, in an encrypted database or a secrets manager.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+      "as_of": "",
+      "quote": "Store OAuth tokens in secure, server-side storage — an encrypted database or secrets manager.",
+      "source_title": "Marketplace Guidelines",
+      "status": "documented"
+    },
+    {
+      "id": "c17",
+      "text": "Scopes lock when the app is published; adding scopes means a new approval, and you must not change your OAuth URL before that approval lands.",
+      "source_url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+      "as_of": "",
+      "quote": "However, you cannot add new scopes; the scopes section of the App building blocks is locked after the App is published.",
+      "source_title": "Register an App | Webflow Developer Documentation",
+      "status": "documented"
+    },
+    {
+      "id": "c18",
+      "text": "Webflow aims to send a review decision within 10 business days of submission, by email to the address on your account.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app.md",
+      "as_of": "",
+      "quote": "We'll email you to confirm we received your submission, and we aim to send a decision within 10 business days.",
+      "source_title": "Submitting Your App to the Webflow Marketplace",
+      "status": "documented"
+    },
+    {
+      "id": "c19",
+      "text": "Webflow does not pre-review apps, give advance approval, or check fixes outside the submission queue.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+      "as_of": "",
+      "quote": "We don't pre-review Apps, give advance approval, or check fixes outside the queue.",
+      "source_title": "Marketplace Guidelines",
+      "status": "documented"
+    },
+    {
+      "id": "c20",
+      "text": "A submission needs a demo video of 2 to 5 minutes; for a Data Client it must show the OAuth flow with both approve and deny.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app.md",
+      "as_of": "",
+      "quote": "Create a comprehensive demo video (2-5 minutes) that demonstrates your app's key features and functionality",
+      "source_title": "Submitting Your App to the Webflow Marketplace",
+      "status": "documented"
+    },
+    {
+      "id": "c21",
+      "text": "A submission needs a published .webflow.io site with the app installed and all features live for reviewers.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app.md",
+      "as_of": "",
+      "quote": "Enter your published .webflow.io URL in the Published testing site field",
+      "source_title": "Submitting Your App to the Webflow Marketplace",
+      "status": "documented"
+    },
+    {
+      "id": "c22",
+      "text": "Marketplace publication requires two-factor authentication on an admin account of the workspace.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app.md",
+      "as_of": "",
+      "quote": "Two-factor authentication is enabled for an admin account on the workspace",
+      "source_title": "Submitting Your App to the Webflow Marketplace",
+      "status": "documented"
+    },
+    {
+      "id": "c23",
+      "text": "The developer terms can be accepted by an individual, not only by a company.",
+      "source_url": "https://webflow.com/legal/developer-terms-of-service",
+      "as_of": "",
+      "quote": "either the entity you accept this Agreement on behalf of, or you in your individual capacity, as applicable",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c24",
+      "text": "EU-hosted workspaces use separate OAuth hosts plus a separate client ID and secret; the docs for this appeared on 17 November 2026.",
+      "source_url": "https://developers.webflow.com/data/reference/oauth-app.mdx",
+      "as_of": "2026-11-17",
+      "quote": "Workspaces hosted in the EU use separate OAuth hosts and a separate client ID and client secret.",
+      "source_title": "OAuth",
+      "status": "documented"
+    },
+    {
+      "id": "c25",
+      "text": "Use authorized_user:read, or the Get User Info endpoint, to confirm who the user is instead of asking for broader scopes.",
+      "source_url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+      "as_of": "",
+      "quote": "Use authorized_user:read or the Get User Info endpoint to confirm user identity.",
+      "source_title": "Marketplace Guidelines",
+      "status": "documented"
+    },
+    {
+      "id": "c26",
+      "text": "A Webflow access token cannot be refreshed, and scopes cannot be added to it. New scopes need users to authorize again.",
+      "source_url": "https://developers.webflow.com/apps/docs/faqs-and-troubleshooting",
+      "as_of": "",
+      "quote": "There is no way to refresh the App’s access token or add scopes to it.",
+      "source_title": "FAQs and Troubleshooting | Webflow Developer Documentation",
+      "status": "documented"
+    },
+    {
+      "id": "c27",
+      "text": "Private apps, made for one specific workspace, go through the same review as public apps.",
+      "source_url": "https://developers.webflow.com/apps/docs/faqs-and-troubleshooting",
+      "as_of": "",
+      "quote": "All private apps are reviewed just like public apps.",
+      "source_title": "FAQs and Troubleshooting | Webflow Developer Documentation",
+      "status": "documented"
+    }
+  ],
+  "verdict": {
+    "difficulty": "moderate",
+    "headline": "Start free on a developer workspace, test with five users, then allow about 10 business days for review.",
+    "hands_on": "2–4 hours",
+    "public_effort": "4–8 hours",
+    "wait": "Webflow aims to send a decision within 10 business days of submission",
+    "cost": "Free to build and test; cost of going public not confirmed",
+    "individual": "yes",
+    "individual_note": "The developer terms can be accepted in your individual capacity, and registration needs only a Webflow account and an admin workspace.",
+    "evidence": [
+      "c1",
+      "c2",
+      "c6",
+      "c18",
+      "c23"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "just_me",
+      "access": "open",
+      "summary": "Your own app installs in the Workspace where it was registered, with no review. Testing stays inside that workspace; the free developer workspace cannot publish sites to production.",
+      "to_get_here": "Create a developer workspace, then create the app under Settings, Apps & Integrations.",
+      "evidence": [
+        "c1",
+        "c4",
+        "c6",
+        "c8"
+      ]
+    },
+    {
+      "stage": "test_users",
+      "access": "limited",
+      "summary": "You can get up to 5 outside testers added by Webflow support, using their Webflow emails, and share your install URL with them. This sits outside the Marketplace review and is not the same as a private app.",
+      "to_get_here": "Contact support.webflow.com with the testers' Webflow emails and send them the app's install URL.",
+      "evidence": [
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "stage": "public",
+      "access": "gated",
+      "summary": "Anyone can install only after Webflow approves and publishes the app in the Marketplace. Until then external installs are blocked by default. A private app for a single customer workspace goes through the same review, so it is not a shortcut.",
+      "to_get_here": "Submit the app through the Webflow submission form with a published .webflow.io test site, a 2 to 5 minute demo video and reviewer access, then pass review.",
+      "evidence": [
+        "c4",
+        "c18",
+        "c19",
+        "c20",
+        "c21",
+        "c22",
+        "c27"
+      ]
+    }
+  ],
+  "prerequisites": [
+    {
+      "item": "A Webflow account with a Workspace where you are an admin",
+      "why": "Only admins can create apps, see the client secret or change settings, from the start.",
+      "evidence": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "item": "An account at least 14 days old, with verified email and 2FA on",
+      "why": "Needed to create the free developer workspace before you can register the app.",
+      "evidence": [
+        "c6",
+        "c7"
+      ]
+    },
+    {
+      "item": "2FA on an admin account of the workspace that publishes",
+      "why": "Required to make the app public in the Marketplace.",
+      "evidence": [
+        "c22"
+      ]
+    },
+    {
+      "item": "A production HTTPS URL you control for the redirect",
+      "why": "It is required when you register the Data Client, and every endpoint must be HTTPS.",
+      "evidence": [
+        "c3",
+        "c15"
+      ]
+    },
+    {
+      "item": "A settled scope list you can live with",
+      "why": "Scopes lock once the app is published, and widening them means another approval.",
+      "evidence": [
+        "c17",
+        "c25"
+      ]
+    },
+    {
+      "item": "A published .webflow.io site with the app installed",
+      "why": "Required at the public stage so reviewers can use every feature.",
+      "evidence": [
+        "c21"
+      ]
+    },
+    {
+      "item": "A demo video of 2 to 5 minutes",
+      "why": "Required at the public stage; for a Data Client app it must also show the OAuth flow approving and denying.",
+      "evidence": [
+        "c20"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check you qualify for a free developer workspace",
+      "detail": "Sign in to the Webflow dashboard and confirm the account has a verified email, 2FA switched on, at least 14 days of age and some prior activity. If the creation flow refuses you, the docs point to converting an existing workspace instead.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Age and 2FA are tied to your account identity.",
+      "done_when": "The dashboard offers Create a developer workspace, or the workspace exists.",
+      "evidence": [
+        "c6",
+        "c7"
+      ]
+    },
+    {
+      "title": "Create the app",
+      "detail": "In the workspace, open Settings, then Apps & Integrations, then App Development, and click Create an App. Fill in name, description, icon and an HTTPS homepage URL.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Needs an admin login in your own dashboard.",
+      "done_when": "The app appears in the App Development list with a Client ID and Client Secret.",
+      "evidence": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "title": "Add the Data Client building block",
+      "detail": "Choose Data Client, paste your production HTTPS redirect URI, and tick only the scopes your planned endpoints call. Copy the Client ID and Client Secret into your secret store, never into code.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Agent drafts the redirect URI and scope list; you paste them in and copy the secret.",
+      "done_when": "The app shows the redirect URI and scopes you intend to ship.",
+      "evidence": [
+        "c2",
+        "c3",
+        "c16",
+        "c17",
+        "c25"
+      ]
+    },
+    {
+      "title": "Write the OAuth flow",
+      "detail": "Redirect the user to https://webflow.com/oauth/authorize with response_type=code, client_id, redirect_uri, scope and a unique state. Check state on the callback, then POST client_id, client_secret and code to https://api.webflow.com/oauth/access_token within 15 minutes. Store the token server-side.",
+      "phase": "set_up",
+      "who": "agent",
+      "who_note": "Pure code work once the client credentials exist.",
+      "done_when": "A test connection returns an access token and one API call succeeds.",
+      "evidence": [
+        "c10",
+        "c11",
+        "c12",
+        "c13",
+        "c14",
+        "c15",
+        "c16"
+      ]
+    },
+    {
+      "title": "Test inside your own workspace",
+      "detail": "Install the app in a site in the same workspace and run the full connect, use and disconnect path. Do not rely on production publishing here, because the developer workspace blocks it.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Repeatable checks with your own account.",
+      "done_when": "Install, use and removal all work without errors.",
+      "evidence": [
+        "c4",
+        "c8"
+      ]
+    },
+    {
+      "title": "Add up to 5 outside test users",
+      "detail": "Open a request at support.webflow.com listing each tester's Webflow email, then send them the app's install URL once Webflow confirms they are added.",
+      "phase": "test",
+      "who": "you",
+      "who_note": "The request is tied to your account and needs a person to make it.",
+      "done_when": "A tester outside your workspace completes the connection flow.",
+      "evidence": [
+        "c5"
+      ]
+    },
+    {
+      "title": "Prepare the public submission material",
+      "detail": "Build a published .webflow.io site with the app installed and everything switched on. Write the listing text, and record a 2 to 5 minute video showing install, use, and the OAuth prompt being approved and denied.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent builds and drafts; you record the walkthrough and confirm accuracy.",
+      "done_when": "Test site, listing copy, video link and reviewer credentials are all ready.",
+      "evidence": [
+        "c20",
+        "c21"
+      ]
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Open the Webflow submission form, accept the developer terms as an individual or as your company, and upload the requested artifacts. Keep production bundle and source-map ZIP separate.",
+      "phase": "go_public",
+      "who": "you",
+      "who_note": "Legal acceptance and final submission are yours to make.",
+      "done_when": "You get the confirmation email that the submission was received.",
+      "evidence": [
+        "c18",
+        "c23"
+      ]
+    },
+    {
+      "title": "Answer the review",
+      "detail": "Expect a decision within about 10 business days. If changes are requested, fix every item, retest end to end, and resubmit; Webflow will not review fixes sent outside the form.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent makes code fixes; you reply to review email.",
+      "done_when": "The app is approved and published, or you have a clear list to fix.",
+      "evidence": [
+        "c18",
+        "c19"
+      ]
+    },
+    {
+      "title": "Plan for scope changes before launch",
+      "detail": "Treat the published scope list as final. If a later feature needs a new scope, register a copy to test it and submit an App Update; change your OAuth URL only after the approval shows in settings.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent prepares the copy and test plan; you file the update.",
+      "done_when": "Either the scope list covers your roadmap, or an update request is in.",
+      "evidence": [
+        "c17"
+      ]
+    }
+  ],
+  "oauth": {
+    "authorize_url": "https://webflow.com/oauth/authorize",
+    "token_url": "https://api.webflow.com/oauth/access_token",
+    "pkce": "Not mentioned in Webflow’s OAuth docs. Treat it as unsupported until Webflow confirms, and use the client secret on a server.",
+    "tokens": "The authorization code is single-use and expires in 15 minutes. There is no refresh token: users authorize again if a token stops working or you need new scopes. How long an access token lasts is not published.",
+    "redirect_rules": "Register it as a valid HTTPS URL, and send the identical string at authorize time; a mismatch fails with an Invalid Redirect URI error. Every endpoint, redirect URI included, must use HTTPS. Localhost is not documented as allowed.",
+    "scopes": "Ask for the fewest scopes your endpoints call; authorized_user:read alone is enough to identify a user. Scopes lock at publication and widening them needs a fresh approval. Custom code scopes are treated as elevated risk.",
+    "evidence": [
+      "c3",
+      "c10",
+      "c11",
+      "c12",
+      "c14",
+      "c15",
+      "c17",
+      "c25",
+      "c26"
+    ]
+  },
+  "blockers": [
+    {
+      "problem": "An outside user cannot install the app at all.",
+      "why": "External installs stay blocked until the app is approved and published in the Marketplace.",
+      "next": "Use the 5 testers route through support.webflow.com for now, and submit for review when ready.",
+      "evidence": [
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "problem": "Authorisation fails with an Invalid Redirect URI error.",
+      "why": "The redirect URI in the request does not match the registered one exactly, or it is not HTTPS.",
+      "next": "Compare the two strings byte for byte, including trailing slash, and make sure the endpoint is HTTPS.",
+      "evidence": [
+        "c3",
+        "c14",
+        "c15"
+      ]
+    },
+    {
+      "problem": "You want assurance before submitting.",
+      "why": "Webflow does not pre-review apps or give advance approval.",
+      "next": "Read the Marketplace Guidelines, self-test install, approve and deny, then submit through the form and fix all feedback.",
+      "evidence": [
+        "c19"
+      ]
+    },
+    {
+      "problem": "A shipped feature needs a new scope after launch.",
+      "why": "Scopes are locked once the app is published.",
+      "next": "Register a copy of the app, test the new scope, submit an App Update, and only then change the OAuth URL.",
+      "evidence": [
+        "c17"
+      ]
+    },
+    {
+      "problem": "The API starts returning 429 Too Many Requests.",
+      "why": "Your plan's rate limit was exceeded.",
+      "next": "Back off using the Retry-After header, typically about 60 seconds, and prefer webhooks over polling.",
+      "evidence": [
+        "c9"
+      ]
+    },
+    {
+      "problem": "An EU customer's authorisation fails or shows the wrong app.",
+      "why": "EU-hosted workspaces use separate OAuth hosts and their own client ID and secret, documented on 17 November 2026.",
+      "next": "Register an EU app configuration and switch hosts by region.",
+      "evidence": [
+        "c24"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "question": "How long an access token lasts.",
+      "find_out": "Webflow says tokens cannot be refreshed but gives no lifetime. Ask Webflow support, and handle a 401 by asking the user to connect again."
+    },
+    {
+      "question": "Whether PKCE is supported for the authorization request.",
+      "find_out": "Try a code_challenge parameter against the authorize URL, or ask support.webflow.com."
+    },
+    {
+      "question": "Whether publishing or monetising costs anything, such as a fee or revenue share.",
+      "find_out": "Read the Creator Agreement at webflow.com/legal/marketplace-agreement and confirm with support."
+    },
+    {
+      "question": "Whether an individual with no company can receive payouts if the app is paid.",
+      "find_out": "Ask Webflow support and check the Creator Agreement payout terms."
+    },
+    {
+      "question": "Whether localhost or staging redirect URIs can be registered for development.",
+      "find_out": "Try saving one in App Development settings and see if it is accepted."
+    },
+    {
+      "question": "Real review turnaround beyond the published 10 business days.",
+      "find_out": "Search community.webflow.com and support.webflow.com for recent app review reports."
+    },
+    {
+      "question": "Whether an approved app has any cap on installs, workspaces or connections.",
+      "find_out": "Ask support.webflow.com; no cap is published."
+    }
+  ],
+  "slug": "webflow",
+  "name": "Webflow",
+  "website": "https://webflow.com",
+  "note": "Webflow is a website builder/CMS platform; its OAuth apps are created in workspace settings and use app building blocks such as Data Client.",
+  "official_domains": [
+    "webflow.com",
+    "developers.webflow.com"
+  ],
+  "composio": {
+    "managed": false,
+    "url": "https://docs.composio.dev/toolkits/webflow",
+    "name": "Webflow"
+  },
+  "second_check": {
+    "ran": true,
+    "corrections": [
+      {
+        "before": "Up to 10 business days after submission",
+        "after": "Webflow aims to send a decision within 10 business days of submission",
+        "reason": "The doc says Webflow \"aim to send a decision within 10 business days,\" not that 10 business days is a maximum, and the guide's own unknowns list treats real turnaround as unconfirmed."
+      },
+      {
+        "before": "Required at the public stage; it must show the OAuth flow approving and denying.",
+        "after": "Required at the public stage; for a Data Client app it must also show the OAuth flow approving and denying.",
+        "reason": "The approve-and-deny demo requirement applies only to apps that use a Data Client, not to every submission."
+      },
+      {
+        "before": "If the creation flow refuses you, contact support.webflow.com.",
+        "after": "If the creation flow refuses you, the docs point to converting an existing workspace instead.",
+        "reason": "The page says that if you need a developer workspace sooner you can convert an existing workspace; it does not direct you to support."
+      },
+      {
+        "before": "Per-key rate limits were exceeded.",
+        "after": "Your plan's rate limit was exceeded.",
+        "reason": "The rate-limit table sets limits by site plan tier, and per-key limits are not stated."
+      },
+      {
+        "before": "No page lists particular scopes as needing extra review.",
+        "after": "Custom code scopes are treated as elevated risk.",
+        "reason": "The guidelines explicitly call custom_code:read and custom_code:write elevated-risk scopes, so the blanket negative is wrong."
+      }
+    ]
+  },
+  "tests": [
+    {
+      "date": "2026-12-22",
+      "by": "agent",
+      "what": "Sent a request with a made-up client ID to the sign-in address",
+      "result": "The sign-in address responds (HTTP 200)",
+      "ok": true
+    }
+  ],
+  "research": {
+    "pages": [
+      {
+        "url": "https://developers.webflow.com/data/reference/oauth-app.mdx",
+        "title": "OAuth"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines.md",
+        "title": "Marketplace Guidelines"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app.md",
+        "title": "Submitting Your App to the Webflow Marketplace"
+      },
+      {
+        "url": "https://developers.webflow.com/data/docs/register-an-app.mdx",
+        "title": "Register an App"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+        "title": "Register an App | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/data/reference/oauth-app",
+        "title": "OAuth | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app",
+        "title": "Submitting Your App to the Webflow Marketplace | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/marketplace/submitting-your-app",
+        "title": "Submitting Your App to the Webflow Marketplace | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+        "title": "Register an App | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/data/v1.0.0/docs/marketplace/submitting-your-app",
+        "title": "Submitting Your App to the Webflow Marketplace | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/data/reference/oauth-app",
+        "title": "OAuth | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+        "title": "Register an App | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://webflow.com/legal/sandbox-terms",
+        "title": ""
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/marketplace/overview.md",
+        "title": "Overview"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/private-apps.md",
+        "title": "Private Apps"
+      },
+      {
+        "url": "https://developers.webflow.com/data/docs/developer-workspace.md",
+        "title": "Developer workspace plan"
+      },
+      {
+        "url": "https://developers.webflow.com/data/v2.0.0/reference/oauth-app.md",
+        "title": "OAuth"
+      },
+      {
+        "url": "https://developers.webflow.com/data/reference/scopes.md",
+        "title": "Scopes"
+      },
+      {
+        "url": "https://developers.webflow.com/data/reference/rate-limits.md",
+        "title": "Rate Limits"
+      },
+      {
+        "url": "https://developers.webflow.com/home/changelog",
+        "title": "Changelog | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://webflow.com/legal/developer-terms-of-service",
+        "title": ""
+      },
+      {
+        "url": "https://developers.webflow.com/home/changelog?filter=Apps",
+        "title": "Changelog | Webflow Developer Documentation"
+      },
+      {
+        "url": "https://developers.webflow.com/data/reference/authentication.md",
+        "title": "Authentication"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/marketplace/listing-your-app.md",
+        "title": "Listing your App"
+      },
+      {
+        "url": "https://developers.webflow.com/apps/docs/publishing-your-app.md",
+        "title": "How to bundle and upload your Designer Extension to Webflow"
+      }
+    ],
+    "unreadable": [],
+    "searches": 8
+  },
+  "generated": {
+    "date": "2026-12-22",
+    "seconds": 58,
+    "models": {
+      "nebius:deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": 8
+    },
+    "usage": {
+      "input": 314219,
+      "cached": 169088,
+      "output": 31583,
+      "calls": 8,
+      "usd": 0.26435
+    },
+    "checked": {
+      "documented": 27,
+      "reported": 0,
+      "unconfirmed": 0
+    }
+  },
+  "review": {
+    "date": "2026-12-22",
+    "findings": [
+      {
+        "kind": "Corrected",
+        "text": "Webflow tokens cannot be refreshed. The guide had called this unpublished, but it is in Webflow’s FAQ."
+      },
+      {
+        "kind": "Added",
+        "text": "Private apps get the same review as public ones, so building a private app for one customer does not skip it."
+      },
+      {
+        "kind": "Could not verify",
+        "text": "How long access tokens last, and whether publishing costs anything."
+      }
+    ]
+  }
+}

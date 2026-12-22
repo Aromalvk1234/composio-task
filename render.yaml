@@ -1,0 +1,28 @@
+# Render reads this file to set up the site. Keys marked "sync: false" are typed into Render, never stored here.
+services:
+  - type: web
+    name: consent-path
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: AI_MODELS
+        value: gemini-helium,gemini-3.8-flash,nebius:deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,gemini-3.5-flash-lite
+      - key: PAID_BUDGET_USD
+        value: "15"
+      - key: PAID_UNTIL
+        value: "2026-12-29"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NEBIUS_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false

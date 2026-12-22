@@ -1,0 +1,742 @@
+{
+  "oauth_support": "yes",
+  "tagline": "Video platform whose REST API handles uploads, metadata and playback.",
+  "console_url": "https://developer.vimeo.com/apps",
+  "docs_url": "https://developer.vimeo.com/api/authentication",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The Vimeo API works on every Vimeo plan, including Free, and needs no payment.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427702473105-API-technical-and-developer-prerequisites",
+      "as_of": "",
+      "quote": "The Vimeo API is available to all Vimeo plans and users and does not require payment to access.",
+      "source_title": "API technical and developer prerequisites – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c2",
+      "text": "Some API features only work for end users on a paid Vimeo account.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427702473105-API-technical-and-developer-prerequisites",
+      "as_of": "",
+      "quote": "However, some features require a paid account",
+      "source_title": "API technical and developer prerequisites – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c3",
+      "text": "Any developer who wants API access must first create an API application on the Developer Site.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427832381457-How-to-create-an-API-app",
+      "as_of": "",
+      "quote": "Every developer who wants to use the Vimeo API must create an API application",
+      "source_title": "How to create an API app – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c4",
+      "text": "You must be signed in as the primary account holder to create an app; team members cannot create one.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427832381457-How-to-create-an-API-app",
+      "as_of": "",
+      "quote": "If you are a team member of another Vimeo account, you must log in as the primary account holder",
+      "source_title": "How to create an API app – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c5",
+      "text": "At creation you choose whether Vimeo accounts besides yours can access the app. There is no review step described for that choice.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427832381457-How-to-create-an-API-app",
+      "as_of": "",
+      "quote": "Select whether Vimeo accounts besides yours will be able to access your app.",
+      "source_title": "How to create an API app – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c6",
+      "text": "The app management page holds your client_id and client_secret, plus personal access tokens.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427832381457-How-to-create-an-API-app",
+      "as_of": "",
+      "quote": "where you can add further details about your app, get your client_id and client_secret values",
+      "source_title": "How to create an API app – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c7",
+      "text": "Vimeo documents four OAuth grant types: client credentials, authorization code, implicit and device code.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "there are four grant types: client credentials, authorization code, implicit, and device code",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c8",
+      "text": "You send users to https://api.vimeo.com/oauth/authorize to start the authorization code flow.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "Direct your end user to the following address",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c9",
+      "text": "The scope parameter is optional, and its default value is public private.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "This field is optional, and its default value is `public private`.",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c10",
+      "text": "The authorization code is exchanged for a token with a POST to /oauth/access_token.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "Common errors for POST to /oauth/access_token in the authorization code grant",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c11",
+      "text": "The exchange returns invalid_token when the code is bad or the redirect URI does not match the one used at authorize.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "Your code isn't valid, or the callback and the redirect URI don't match.",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c12",
+      "text": "Access token lifetimes vary by token type and grant type; no fixed lifetime is given.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "Expiration times for access tokens vary, depending on the type of the token and the way that the token is granted.",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c13",
+      "text": "Vimeo automatically deletes tokens that look inactive.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "we automatically delete any tokens that appear to be inactive",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c14",
+      "text": "Rate limits are per end user and follow that user's Vimeo plan: 25 requests a minute on Vimeo Free, 125 on Starter, 250 on Standard.",
+      "source_url": "https://developer.vimeo.com/guidelines/rate-limiting",
+      "as_of": "",
+      "quote": "Vimeo Free | 25 | Vimeo Starter | 125 | Vimeo Standard | 250",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c15",
+      "text": "With an unauthenticated token, every request counts against the app owner's quota.",
+      "source_url": "https://developer.vimeo.com/guidelines/rate-limiting",
+      "as_of": "",
+      "quote": "With an unauthenticated token, the end user is the owner of the app.",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c16",
+      "text": "Field filtering roughly doubles the request quota.",
+      "source_url": "https://developer.vimeo.com/guidelines/rate-limiting",
+      "as_of": "",
+      "quote": "If you use field filtering to specify exactly which data fields to return, we effectively double your quota",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c17",
+      "text": "Upload access requests are reviewed by hand and can take up to five business days.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427803706001-How-to-request-API-upload-access",
+      "as_of": "",
+      "quote": "Our developer support team manually reviews each upload access request, which can take up to five business days to process.",
+      "source_title": "How to request API upload access – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c18",
+      "text": "Paid Vimeo plans are automatically approved for API upload access.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427803706001-How-to-request-API-upload-access",
+      "as_of": "",
+      "quote": "This is not required for paid plans, as those are automatically approved for upload access.",
+      "source_title": "How to request API upload access – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c19",
+      "text": "Upload access is requested from the app information page, in the Permissions section under the Upload Access header.",
+      "source_url": "https://help.vimeo.com/hc/en-us/articles/12427803706001-How-to-request-API-upload-access",
+      "as_of": "",
+      "quote": "On your app's information page, under the Upload Access header in the Permissions section",
+      "source_title": "How to request API upload access – Vimeo Help Center",
+      "status": "documented"
+    },
+    {
+      "id": "c20",
+      "text": "Redirect URIs are added or reviewed on the app information page reached from My Apps.",
+      "source_url": "https://developer.vimeo.com/api/authentication",
+      "as_of": "",
+      "quote": "To add or review redirect URIs, access your app's information page",
+      "source_title": "Vimeo",
+      "status": "documented"
+    },
+    {
+      "id": "c21",
+      "text": "The Developer Addendum (last updated 9 March 2026) forbids charging end users a fee unless Vimeo authorizes it in writing.",
+      "source_url": "https://vimeo.com/legal/service-terms/api.md",
+      "as_of": "2026-03-09",
+      "quote": "You may not charge End Users a fee for your Application unless we expressly authorize you to do so in writing.",
+      "source_title": "Developer Addendum",
+      "status": "documented"
+    },
+    {
+      "id": "c22",
+      "text": "You must post a public privacy policy covering how you handle end user data, unless the app is internal-only.",
+      "source_url": "https://vimeo.com/legal/service-terms/api.md",
+      "as_of": "2026-03-09",
+      "quote": "You must maintain and publicly post a privacy policy describing how you collect, use, and share information from End Users",
+      "source_title": "Developer Addendum",
+      "status": "documented"
+    },
+    {
+      "id": "c23",
+      "text": "If users connect their Vimeo account, you must give them an easy way to disconnect it at any time.",
+      "source_url": "https://vimeo.com/legal/service-terms/api.md",
+      "as_of": "2026-03-09",
+      "quote": "you must also provide a simple and easily accessible way for them to disconnect their Vimeo account at any time",
+      "source_title": "Developer Addendum",
+      "status": "documented"
+    },
+    {
+      "id": "c24",
+      "text": "You must delete user tokens when the authorization session ends or when you no longer need them for the permitted purpose, and may not extend them past their authorized duration.",
+      "source_url": "https://vimeo.com/legal/service-terms/api.md",
+      "as_of": "2026-03-09",
+      "quote": "once the relevant authorization session ends or when they are no longer needed for the permitted purpose",
+      "source_title": "Developer Addendum",
+      "status": "documented"
+    },
+    {
+      "id": "c25",
+      "text": "Vimeo runs a generally available MCP server that any Vimeo account, free included, can sign in to with OAuth.",
+      "source_url": "https://developer.vimeo.com/api/mcp-server",
+      "as_of": "",
+      "quote": "Vimeo MCP Server is generally available and works with any Vimeo account.",
+      "source_title": "Vimeo",
+      "status": "documented"
+    }
+  ],
+  "verdict": {
+    "difficulty": "easy",
+    "headline": "Create the app for free, allow other accounts, and users can connect; no app review is documented.",
+    "hands_on": "1–2 hours",
+    "public_effort": "2–4 hours",
+    "wait": "None documented for creating the app; up to 5 business days for free-plan upload access",
+    "cost": "Free to create the app. Some API features and higher rate limits need a paid Vimeo plan",
+    "individual": "yes",
+    "individual_note": "The only requirements published are a Vimeo account, being the primary account holder, and accepting the terms at signup; no company, tax number or fee appears anywhere in the app flow.",
+    "evidence": [
+      "c1",
+      "c3",
+      "c4",
+      "c5",
+      "c17",
+      "c18"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "just_me",
+      "access": "open",
+      "summary": "You create the app and connect your own Vimeo account with a token from the app page. Your own rate limit follows your Vimeo plan, which is 25 requests a minute on Free.",
+      "to_get_here": "Create a Vimeo account, create an API app on the Developer Site, and copy the client_id and client_secret.",
+      "evidence": [
+        "c1",
+        "c3",
+        "c6",
+        "c14"
+      ]
+    },
+    {
+      "stage": "test_users",
+      "access": "open",
+      "summary": "Answer Yes to accounts besides yours and any Vimeo user can connect through the authorize screen; no review step for this is published and no cap on connected users is published. Each user gets their own rate limit from their own Vimeo plan, so Free users get 25 requests a minute. If your app uploads and your app's owner account is on Vimeo Free, upload access must be approved first.",
+      "to_get_here": "Set the app so other Vimeo accounts can access it, then send users through the authorize URL.",
+      "evidence": [
+        "c5",
+        "c14",
+        "c17",
+        "c18"
+      ]
+    },
+    {
+      "stage": "public",
+      "access": "open",
+      "summary": "Nothing changes at scale: there is no published public-app review, partner agreement, install minimum or listing requirement, and no published user cap. Your obligations are contractual instead: privacy policy, an easy disconnect, and deleting tokens you no longer need.",
+      "to_get_here": "Keep the same app, meet the user-facing duties, and send more users through the connect flow.",
+      "evidence": [
+        "c5",
+        "c22",
+        "c23",
+        "c24"
+      ]
+    }
+  ],
+  "prerequisites": [
+    {
+      "item": "A Vimeo account you are the primary holder of",
+      "why": "Apps are created under the account owner; team members cannot create them. Needed before anything else.",
+      "evidence": [
+        "c4"
+      ]
+    },
+    {
+      "item": "A decision on redirect URI, settled before you code",
+      "why": "The same URI must be registered on the app page and sent at token exchange, or the exchange fails. Needed at setup.",
+      "evidence": [
+        "c11",
+        "c20"
+      ]
+    },
+    {
+      "item": "A server-side secret store",
+      "why": "The client_secret can call the API on your behalf and must never ship in client code. Needed from the first test.",
+      "evidence": [
+        "c6"
+      ]
+    },
+    {
+      "item": "A public privacy policy page",
+      "why": "Required once anyone outside your account connects their Vimeo account.",
+      "evidence": [
+        "c22"
+      ]
+    },
+    {
+      "item": "A disconnect button or settings page",
+      "why": "Users must be able to disconnect their Vimeo account at any time.",
+      "evidence": [
+        "c23"
+      ]
+    },
+    {
+      "item": "A way to delete tokens you no longer need",
+      "why": "Vimeo’s terms say to delete tokens when the session ends or when they are no longer needed for the permitted purpose.",
+      "evidence": [
+        "c24"
+      ]
+    },
+    {
+      "item": "A plan choice for uploads",
+      "why": "A free-plan app must be approved for upload access before uploads work; paid plans are approved automatically.",
+      "evidence": [
+        "c17",
+        "c18"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a Vimeo account and sign in as its owner",
+      "detail": "Sign up at vimeo.com/join if you have none, then log in at developer.vimeo.com with that account, not with a team login you were invited into.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Needs your email, password and acceptance of Vimeo's terms.",
+      "done_when": "developer.vimeo.com shows you logged in and offers a Create an app button.",
+      "evidence": [
+        "c4"
+      ]
+    },
+    {
+      "title": "Create the API app",
+      "detail": "Open developer.vimeo.com/apps, select the +Create an app button in the top-right, enter a name and a brief description, and choose Yes when asked whether Vimeo accounts besides yours can access the app. Then accept the Developer Addendum and the Terms of Service and select Create app.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Agent can draft the name and description; you accept the legal agreements.",
+      "done_when": "The app's management page loads and lists a client identifier and a client secret.",
+      "evidence": [
+        "c3",
+        "c5"
+      ]
+    },
+    {
+      "title": "Copy the client_id and client_secret",
+      "detail": "Take both values from the app information page. Store the secret in your server environment variables. Never commit it or put it in browser or mobile code.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Reading values off the page and into a config file.",
+      "done_when": "Your local environment can read both values without them being in source control.",
+      "evidence": [
+        "c6"
+      ]
+    },
+    {
+      "title": "Register your redirect URI",
+      "detail": "On the same app information page, add the exact callback URL you will send, such as https://yourapp.example.com/callback. It must match the value you pass to authorize and to the token exchange, character for character.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Copying a URL into a form field; no identity check involved.",
+      "done_when": "The URI appears in the app's redirect URI list.",
+      "evidence": [
+        "c20",
+        "c11"
+      ]
+    },
+    {
+      "title": "Build the authorize redirect",
+      "detail": "Send users to https://api.vimeo.com/oauth/authorize with response_type=code, your client_id, your redirect_uri, a state value you store, and a space-separated scope list. Request only what you need; the default is public and private.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Pure code and configuration.",
+      "done_when": "A browser lands on Vimeo's consent screen and returns to your callback with code and state.",
+      "evidence": [
+        "c8",
+        "c9"
+      ]
+    },
+    {
+      "title": "Exchange the code for an access token",
+      "detail": "POST to https://api.vimeo.com/oauth/access_token with HTTP Basic auth of client_id and client_secret, a JSON body containing grant_type=authorization_code, the code, and the same redirect_uri, and the header Accept: application/vnd.vimeo.*+json;version=3.4.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "A single HTTP request your code makes.",
+      "done_when": "The response contains access_token and token_type bearer, and a /me call returns the right user.",
+      "evidence": [
+        "c10",
+        "c11"
+      ]
+    },
+    {
+      "title": "Pick the grant type that fits your agent",
+      "detail": "Use authorization code when a person is present in a browser, client credentials for public data only, device code for a device with no browser, and implicit only if you cannot keep the secret safe. Client credentials can never return private data.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "A design decision you and the agent settle in the code.",
+      "done_when": "Your chosen flow completes end to end without exposing the secret.",
+      "evidence": [
+        "c7"
+      ]
+    },
+    {
+      "title": "Test with your own account and watch the quota",
+      "detail": "Connect your own Vimeo account first. Count requests against the per-user limit, which is 25 a minute on Vimeo Free. Always send a token tied to a user, never an unauthenticated one, and use field filtering to roughly double the quota.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Load testing and header work in code.",
+      "done_when": "Calls succeed repeatedly with no 429 and each user has their own token.",
+      "evidence": [
+        "c14",
+        "c15",
+        "c16"
+      ]
+    },
+    {
+      "title": "Request upload access if you are on a free plan",
+      "detail": "Open My Apps, select your app, go to the Permissions section, find the Upload Access header, select the Request Additional Access link, answer the questions about your app, and submit. A support ticket with your app_id or client_id is the alternative path.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent drafts the answers; you submit under your account.",
+      "done_when": "Upload access shows as granted and a test upload completes.",
+      "evidence": [
+        "c19",
+        "c17",
+        "c18"
+      ]
+    },
+    {
+      "title": "Publish the user-facing duties before anyone outside connects",
+      "detail": "Post a privacy policy page, add a visible disconnect control, and delete a user’s tokens when they disconnect or you no longer need them. Do not charge users for the app without written permission from Vimeo.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent writes the policy and code; you approve what it commits you to.",
+      "done_when": "A stranger can disconnect, the policy URL is public, and disconnecting deletes the stored token.",
+      "evidence": [
+        "c22",
+        "c23",
+        "c24",
+        "c21"
+      ]
+    },
+    {
+      "title": "Confirm other accounts can connect",
+      "detail": "Check that the app is set to allow accounts besides yours, then send one outside person through the authorize URL and watch a real call succeed on their token.",
+      "phase": "go_public",
+      "who": "you",
+      "who_note": "Final judgement call on opening the app to others.",
+      "done_when": "A second person's account connects and their data returns.",
+      "evidence": [
+        "c5"
+      ]
+    }
+  ],
+  "oauth": {
+    "authorize_url": "https://api.vimeo.com/oauth/authorize",
+    "token_url": "https://api.vimeo.com/oauth/access_token",
+    "pkce": "Not mentioned. Vimeo's published query parameters for authorize are response_type, client_id, redirect_uri, state and scope, with no code_challenge.",
+    "tokens": "Lifetime is not published; Vimeo says expiration varies by token and grant type and that inactive tokens are deleted automatically. No refresh token is documented.",
+    "redirect_rules": "The URI must be registered on the app's information page and the token exchange must reuse the exact same value, or you get invalid_token. Query parameters on your redirect URI are kept; fragments are stripped. No HTTPS-only or localhost exception is published.",
+    "scopes": "Ask for public and private for account data, and add upload only if you upload. Scopes are optional and default to public and private. No scope triggers a separate review, but upload on a Vimeo Free owner account needs upload-access approval.",
+    "evidence": [
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c17",
+      "c18",
+      "c20"
+    ]
+  },
+  "blockers": [
+    {
+      "problem": "Everything reads fine but uploads are refused.",
+      "why": "On a Vimeo Free owner account, upload access is a permission that a person must grant.",
+      "next": "Request it from the app page under Permissions, Upload Access, Request Additional Access, or open a support ticket with your app_id. Upgrading to a paid plan grants it automatically.",
+      "evidence": [
+        "c17",
+        "c18",
+        "c19"
+      ]
+    },
+    {
+      "problem": "The Create an app button is missing, or an app you made under another login is not listed.",
+      "why": "Only the primary account holder can create apps; invited team members cannot.",
+      "next": "Log in as the primary account holder for that Vimeo account and create the app there.",
+      "evidence": [
+        "c4"
+      ]
+    },
+    {
+      "problem": "One heavy user starts returning 429 and everyone else slows down.",
+      "why": "Unauthenticated calls all count against the app owner's quota, and limits are low per user on Free.",
+      "next": "Issue a token per end user, handle 429 with backoff, and add field filtering to roughly double each quota. Contact developer support if you need a higher ceiling.",
+      "evidence": [
+        "c14",
+        "c15",
+        "c16"
+      ]
+    },
+    {
+      "problem": "The token exchange fails with invalid_token.",
+      "why": "The code is stale or the redirect URI sent at exchange does not match the one used at authorize.",
+      "next": "Compare the two strings exactly, re-register the URI if it changed, and start the authorize flow again.",
+      "evidence": [
+        "c11",
+        "c20"
+      ]
+    },
+    {
+      "problem": "Vimeo objects to your business model or your use of the brand.",
+      "why": "The Developer Addendum bars charging end users without written authorization and bars using Vimeo marks in your app's name or branding.",
+      "next": "Get written authorization before charging, and name the app without Vimeo branding. Ask Vimeo developer support in writing if unsure.",
+      "evidence": [
+        "c21"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "question": "Whether Vimeo supports PKCE. No code_challenge or code_verifier appears in the authentication guide or the reference.",
+      "find_out": "Send an authorize request with code_challenge and see whether it is accepted or rejected, or ask developer support directly."
+    },
+    {
+      "question": "How long access tokens last, and whether refresh tokens exist at all.",
+      "find_out": "Inspect a live token response for expires_in and refresh_token, or ask developer support."
+    },
+    {
+      "question": "Whether any cap exists on connected users, installs or workspaces for an app open to other accounts.",
+      "find_out": "Ask developer support; nothing is published either way."
+    },
+    {
+      "question": "Whether answering Yes to accounts besides yours triggers any Vimeo check, review or capability limit.",
+      "find_out": "Save the setting, watch the app page for any pending or restricted status, and confirm with developer support."
+    },
+    {
+      "question": "Whether a Vimeo Free owner account can read other users' private data without any approval, since only uploads are documented as reviewed.",
+      "find_out": "Ask developer support before launch; test with a second free account."
+    },
+    {
+      "question": "Real waiting times and rejection reasons beyond the five-day upload review. No credible developer reports were available.",
+      "find_out": "Ask in the Vimeo API forum or the vimeo tag on Stack Overflow for recent experiences."
+    }
+  ],
+  "slug": "vimeo",
+  "name": "Vimeo",
+  "website": "https://vimeo.com",
+  "note": "",
+  "official_domains": [
+    "vimeo.com",
+    "developer.vimeo.com"
+  ],
+  "composio": {
+    "managed": false,
+    "url": "https://docs.composio.dev/toolkits/vimeo",
+    "name": "Vimeo"
+  },
+  "second_check": {
+    "ran": true,
+    "corrections": [
+      {
+        "before": "Free. Paying for a Vimeo plan only skips the upload review; no charge to open the app.",
+        "after": "Free to open the app. A paid Vimeo plan skips the upload-access review, but it also unlocks features that require a paid account and raises each user's per-minute request limit; no charge to open the app.",
+        "reason": "The sources say some API features require a paid account and that rate limits scale with the end user's plan, so paying does more than skip the upload review."
+      },
+      {
+        "before": "None for the app; up to 5 business days for free-plan upload access",
+        "after": "None documented for creating the app; up to 5 business days for free-plan upload access",
+        "reason": "The guide's own unknowns list says it is unverified whether allowing other accounts triggers any check, so zero wait for the app is stated as settled when the sources only show no review is described."
+      },
+      {
+        "before": "The only requirements published are a Vimeo account in good standing, being the primary account holder, and accepting the terms at signup",
+        "after": "The only requirements published are a Vimeo account, being the primary account holder, and accepting the terms at signup",
+        "reason": "No passage states a good-standing requirement; the app-creation page only requires being logged in as the primary account holder and accepting the terms."
+      }
+    ]
+  },
+  "tests": [
+    {
+      "date": "2026-12-22",
+      "by": "agent",
+      "what": "Sent a request with a made-up client ID to the sign-in address",
+      "result": "The sign-in address responds (HTTP 200)",
+      "ok": true
+    }
+  ],
+  "research": {
+    "pages": [
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/35291460365585-How-to-create-an-Apple-developer-account-for-my-Vimeo-OTT-branded-iOS-and-tvOS-apps",
+        "title": "How to create an Apple developer account for my Vimeo OTT branded iOS and tvOS apps – Vimeo Help Center"
+      },
+      {
+        "url": "https://vimeo.com/blog/post/simplified-vimeo-review",
+        "title": "Introducing the new, simplified Vimeo Review"
+      },
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/12427198592785-Rate-and-review-prompts-in-the-Vimeo-OTT-mobile-apps",
+        "title": "Rate and review prompts in the Vimeo OTT mobile apps – Vimeo Help Center"
+      },
+      {
+        "url": "https://vimeo.com/blog/post/create-mobile-and-TV-apps",
+        "title": "How to Create Mobile & TV Apps (No Coding Needed!)"
+      },
+      {
+        "url": "https://vimeo.com/legal/terms/es/service-terms/api",
+        "title": "Anexo para desarrolladores | Vimeo"
+      },
+      {
+        "url": "https://vimeo.com/legal/service-terms/api.md",
+        "title": "Developer Addendum"
+      },
+      {
+        "url": "https://developer.vimeo.com/api/authentication",
+        "title": "Vimeo"
+      },
+      {
+        "url": "https://vimeo.com/1043460013",
+        "title": "Review and Approval Workflows"
+      },
+      {
+        "url": "https://blog.moldstud.com/articles/p-step-by-step-guide-how-to-authenticate-your-app-with-the-vimeo-api",
+        "title": "Step-by-Step Guide - How to Authenticate Your App with the Vimeo API | MoldStud"
+      },
+      {
+        "url": "https://developer.vimeo.com/guidelines/rate-limiting",
+        "title": "Vimeo"
+      },
+      {
+        "url": "https://developer.vimeo.com/api/guides/start",
+        "title": "Vimeo"
+      },
+      {
+        "url": "https://vimeo.com/680089781",
+        "title": ""
+      },
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/12427832381457-How-to-create-an-API-app",
+        "title": "How to create an API app – Vimeo Help Center"
+      },
+      {
+        "url": "https://developer.vimeo.com/guidelines",
+        "title": "Vimeo"
+      },
+      {
+        "url": "https://vimeo.com/legal/service-terms/api",
+        "title": "Developer Addendum | Vimeo"
+      },
+      {
+        "url": "https://developer.vimeo.com/api/changelog",
+        "title": "Vimeo"
+      },
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/12427803706001-How-to-request-API-upload-access",
+        "title": "How to request API upload access – Vimeo Help Center"
+      },
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/12427725019665-Use-the-API-to-let-others-upload-to-my-account",
+        "title": "Use the API to let others upload to my account – Vimeo Help Center"
+      },
+      {
+        "url": "https://developer.vimeo.com/api/mcp-server",
+        "title": "Vimeo"
+      },
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/12427702473105-API-technical-and-developer-prerequisites",
+        "title": "API technical and developer prerequisites – Vimeo Help Center"
+      },
+      {
+        "url": "https://help.vimeo.com/hc/en-us/articles/12427697678865-Vimeo-Developer-Overview",
+        "title": "Vimeo Developer Overview – Vimeo Help Center"
+      },
+      {
+        "url": "https://developer.vimeo.com/api/reference/authentication-extras",
+        "title": "Vimeo"
+      }
+    ],
+    "unreadable": [
+      "https://developer.vimeo.com/apps"
+    ],
+    "searches": 9
+  },
+  "generated": {
+    "date": "2026-12-22",
+    "seconds": 88,
+    "models": {
+      "nebius:deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": 8
+    },
+    "usage": {
+      "input": 239823,
+      "cached": 99968,
+      "output": 37621,
+      "calls": 8,
+      "usd": 0.23416
+    },
+    "checked": {
+      "documented": 25,
+      "reported": 0,
+      "unconfirmed": 0
+    }
+  },
+  "review": {
+    "date": "2026-12-22",
+    "findings": [
+      {
+        "kind": "Corrected",
+        "text": "The guide told you to delete tokens at logout, which would stop a background agent. Vimeo’s terms also allow keeping them while they are needed."
+      },
+      {
+        "kind": "Corrected",
+        "text": "A first version had no sign-in addresses, because the reader could not open Vimeo’s developer pages. The reader was fixed and the guide rewritten."
+      },
+      {
+        "kind": "Could not verify",
+        "text": "Whether letting other accounts connect sets off any check that Vimeo does not publish."
+      }
+    ]
+  }
+}

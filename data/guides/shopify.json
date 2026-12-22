@@ -1,0 +1,818 @@
+{
+  "oauth_support": "yes",
+  "tagline": "Commerce platform; apps install per merchant store, and public distribution requires Shopify review.",
+  "console_url": "https://dev.shopify.com/dashboard",
+  "docs_url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "You create apps in the Dev Dashboard while logged in with a Shopify Partner account.",
+      "source_url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+      "as_of": "",
+      "quote": "Go to the Dev Dashboard and log in with your Partner account.",
+      "source_title": "Create an app",
+      "status": "documented"
+    },
+    {
+      "id": "c2",
+      "text": "Client ID and client secret appear on the app’s Settings page after you release a version.",
+      "source_url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+      "as_of": "",
+      "quote": "After you've released a version, you can find your credentials on the app's Settings page.",
+      "source_title": "Create an app",
+      "status": "documented"
+    },
+    {
+      "id": "c3",
+      "text": "Redirect URLs must be fully-qualified https URLs.",
+      "source_url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+      "as_of": "",
+      "quote": "Only fully-qualified https URLs are supported.",
+      "source_title": "Create an app",
+      "status": "documented"
+    },
+    {
+      "id": "c4",
+      "text": "A dev store is a free Shopify store you use to test apps.",
+      "source_url": "https://help.shopify.com/en/partners/partner-program/getting-started.md",
+      "as_of": "",
+      "quote": "A dev store is a free Shopify store that you can use as a testing ground for apps or themes you're working on.",
+      "source_title": "Getting started with the Shopify Partner Program",
+      "status": "documented"
+    },
+    {
+      "id": "c5",
+      "text": "Custom distribution covers one store, or several stores in the same Plus organization, or dev stores.",
+      "source_url": "https://shopify.dev/docs/apps/launch/distribution.md",
+      "as_of": "",
+      "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization",
+      "source_title": "About app distribution",
+      "status": "documented"
+    },
+    {
+      "id": "c6",
+      "text": "Custom-distribution apps cannot charge merchants through Shopify's billing system.",
+      "source_url": "https://shopify.dev/docs/apps/launch/distribution.md",
+      "as_of": "",
+      "quote": "Can't charge merchants through Shopify's app billing system",
+      "source_title": "About app distribution",
+      "status": "documented"
+    },
+    {
+      "id": "c7",
+      "text": "The distribution choice is permanent: you cannot switch method later.",
+      "source_url": "https://shopify.dev/docs/apps/launch/distribution.md",
+      "as_of": "",
+      "quote": "You can't change the distribution method after you select it.",
+      "source_title": "About app distribution",
+      "status": "documented"
+    },
+    {
+      "id": "c8",
+      "text": "A custom app created after 20 November 2026 needs an IP allowlist before it can be installed on a store outside your organization.",
+      "source_url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+      "as_of": "2026-11-20",
+      "quote": "A custom app created after November 20, 2026 needs an IP allowlist before you can install it on a store outside your organization.",
+      "source_title": "Select a distribution method",
+      "status": "documented"
+    },
+    {
+      "id": "c9",
+      "text": "One community reply says an unlisted public app still goes through review, but no policy page confirms it.",
+      "source_url": "https://community.shopify.dev/t/unlisted-shopify-app-with-oauth-review-required-before-installation/33131",
+      "as_of": "2026-04-09",
+      "quote": "You will need to do go through the review process for this.",
+      "source_title": "",
+      "status": "reported"
+    },
+    {
+      "id": "c10",
+      "text": "Only one new app per organization can be in review at a time.",
+      "source_url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "as_of": "",
+      "quote": "Only one new app in review at a time",
+      "source_title": "Submit your app for review",
+      "status": "documented"
+    },
+    {
+      "id": "c11",
+      "text": "Each already-published app needs 10 or more installs from active stores on paid Shopify plans before you can submit another new app.",
+      "source_url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "as_of": "",
+      "quote": "Each published app has 10 or more paid installs",
+      "source_title": "Submit your app for review",
+      "status": "documented"
+    },
+    {
+      "id": "c12",
+      "text": "You cannot apply for protected customer data access while your app is under review, so request it first.",
+      "source_url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "as_of": "",
+      "quote": "Applying for protected customer data isn't possible while the app is under review.",
+      "source_title": "Submit your app for review",
+      "status": "documented"
+    },
+    {
+      "id": "c13",
+      "text": "On a development store you can use protected customer data for testing without choosing a distribution method or submitting for review.",
+      "source_url": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+      "as_of": "",
+      "quote": "You don't need to select a distribution method or submit your app for review.",
+      "source_title": "Work with protected customer data",
+      "status": "documented"
+    },
+    {
+      "id": "c14",
+      "text": "Shopify posted on 26 February 2026 that review times were longer than usual.",
+      "source_url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+      "as_of": "2026-02-26",
+      "quote": "review times are longer than usual right now",
+      "source_title": "Longer App Store Review Times: What You Need to Know - Shopify App Store - Shopify Developer Community Forums",
+      "status": "reported"
+    },
+    {
+      "id": "c15",
+      "text": "Resubmitting to move up the queue backfires: Shopify says it moves you to the back.",
+      "source_url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+      "as_of": "2026-02-26",
+      "quote": "Please don't resubmit, doing so will move you to the back of the queue and delay your review.",
+      "source_title": "Longer App Store Review Times: What You Need to Know - Shopify App Store - Shopify Developer Community Forums",
+      "status": "reported"
+    },
+    {
+      "id": "c16",
+      "text": "Developer reports in 2026 put a first review response at about two weeks to more than a month.",
+      "source_url": "https://ecomfieldguide.com/guides/shopify-app-review-timeline-what-to-expect/",
+      "as_of": "2026-12-15",
+      "quote": "Developer reports in 2026 run from about two weeks to more than a month for a first response",
+      "source_title": "How Long Does Shopify App Review Take? (2026 Timeline)",
+      "status": "reported"
+    },
+    {
+      "id": "c17",
+      "text": "Shopify does not publish a review duration.",
+      "source_url": "https://ecomfieldguide.com/guides/shopify-app-review-timeline-what-to-expect/",
+      "as_of": "2026-12-15",
+      "quote": "Shopify does not publish how long app review takes.",
+      "source_title": "How Long Does Shopify App Review Take? (2026 Timeline)",
+      "status": "reported"
+    },
+    {
+      "id": "c18",
+      "text": "The authorization page is https://{shop}/admin/oauth/authorize; adding grant_options[]=per-user returns an online token instead of an offline one.",
+      "source_url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps.md",
+      "as_of": "",
+      "quote": "https://{shop}/admin/oauth/authorize?client_id={client_id}&scope={scopes}&redirect_uri={redirect_uri}&state={nonce}&grant_options[]=per-user",
+      "source_title": "Authenticate a standalone or API-only app",
+      "status": "documented"
+    },
+    {
+      "id": "c19",
+      "text": "All grants exchange at one token endpoint: POST https://{shop}.myshopify.com/admin/oauth/access_token.",
+      "source_url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens.md",
+      "as_of": "",
+      "quote": "All grants exchange their inputs for an access token at the same OAuth token endpoint",
+      "source_title": "Access tokens",
+      "status": "documented"
+    },
+    {
+      "id": "c20",
+      "text": "Refresh tokens last 90 days, so refresh before that to keep access without the merchant reopening your app.",
+      "source_url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens.md",
+      "as_of": "",
+      "quote": "Refresh at least once before the refresh token's 90-day expiry to keep access without the merchant reopening your app.",
+      "source_title": "Access tokens",
+      "status": "documented"
+    },
+    {
+      "id": "c21",
+      "text": "Apps created on or after 1 December 2026 must use expiring offline access tokens.",
+      "source_url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens.md",
+      "as_of": "2026-12-01",
+      "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens.",
+      "source_title": "Access tokens",
+      "status": "documented"
+    },
+    {
+      "id": "c22",
+      "text": "From 1 January 2027, public apps still using non-expiring offline tokens are delisted and blocked from new installs.",
+      "source_url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens.md",
+      "as_of": "2027-01-01",
+      "quote": "Public apps that still use non-expiring offline access tokens are delisted and blocked from new installs on January 1, 2027.",
+      "source_title": "Access tokens",
+      "status": "documented"
+    },
+    {
+      "id": "c23",
+      "text": "App Store rule 2.3.2: the app must authenticate with OAuth immediately after install, before any UI.",
+      "source_url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+      "as_of": "",
+      "quote": "Your app must immediately authenticate using OAuth before any other steps occur.",
+      "source_title": "App Store requirements",
+      "status": "documented"
+    },
+    {
+      "id": "c24",
+      "text": "One developer reports that the testing instructions field holds 2800 characters and silently truncates longer text.",
+      "source_url": "https://community.shopify.com/t/question-about-providing-a-test-account-for-shopify-app-review/727665",
+      "as_of": "2026-12-05",
+      "quote": "The testing instructions box takes 2800 characters and cuts off the rest without warning",
+      "source_title": "Question About Providing a Test Account for Shopify App Review",
+      "status": "reported"
+    },
+    {
+      "id": "c25",
+      "text": "Some scopes need Shopify approval before your app may declare them.",
+      "source_url": "https://shopify.dev/docs/api/usage/access-scopes.md",
+      "as_of": "",
+      "quote": "Shopify has to approve your app for the scope before you can declare it",
+      "source_title": "Shopify API access scopes",
+      "status": "documented"
+    },
+    {
+      "id": "c26",
+      "text": "Registering with the Shopify App Store costs $19 USD once per Partner account. It is not needed for custom apps for one merchant.",
+      "source_url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+      "as_of": "",
+      "quote": "register with the Shopify App Store for a one-time fee of $19 USD per Partner account",
+      "source_title": "Revenue share for Shopify App Store developers",
+      "status": "documented"
+    },
+    {
+      "id": "c28",
+      "text": "An expiring offline access token lasts 1 hour. Read expires_in instead of hard-coding it.",
+      "source_url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens.md",
+      "as_of": "",
+      "quote": "Expiring offline access token | 1 hour (expires_in is 3600)",
+      "source_title": "Access tokens",
+      "status": "documented"
+    },
+    {
+      "id": "c27",
+      "text": "From 1 January 2027 every custom app needs an IP allowlist before it can be installed on a store outside your organization, whenever the app was created.",
+      "source_url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+      "as_of": "2027-01-01",
+      "quote": "Starting January 1, 2027, every custom app needs one before you can install it on a store outside your organization, whenever it was created",
+      "source_title": "Select a distribution method",
+      "status": "documented"
+    }
+  ],
+  "verdict": {
+    "difficulty": "moderate",
+    "headline": "You can install for one outside store with no review; reaching merchants at large needs App Store review.",
+    "hands_on": "3–6 hours",
+    "public_effort": "1–2 days",
+    "wait": "Not published; 2026 reports run weeks per round",
+    "cost": "$19 USD once per Partner account to register with the App Store; dev stores are free",
+    "individual": "unknown",
+    "individual_note": "Shopify’s docs don’t say whether one person without a registered company can complete registration.",
+    "evidence": [
+      "c2",
+      "c4",
+      "c5",
+      "c9",
+      "c26"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "just_me",
+      "access": "open",
+      "summary": "You install your own app on a free dev store and test the whole flow. No review, no fee, no outside users.",
+      "to_get_here": "Create a Partner account, create the app in the Dev Dashboard, release a version, then install it on a dev store.",
+      "evidence": [
+        "c1",
+        "c4",
+        "c13"
+      ]
+    },
+    {
+      "stage": "test_users",
+      "access": "limited",
+      "summary": "Custom distribution installs on one store, or on several stores inside one Plus organization, with no review. Those merchants cannot be billed through Shopify, and apps created after 20 November 2026 need an IP allowlist before installing outside your organization. From 1 January 2027 every custom app does, including ones already installed. One community report says an unlisted public app still goes to review, but policy documentation does not confirm it.",
+      "to_get_here": "Select custom distribution in the Dev Dashboard, generate the install link, and send it to the store owner.",
+      "evidence": [
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c27"
+      ]
+    },
+    {
+      "stage": "public",
+      "access": "gated",
+      "summary": "Any merchant can install from your App Store listing, but only after Shopify review. New apps face submission limits: one new app in review at a time, and 10 or more paid installs on each published app before you can submit another.",
+      "to_get_here": "Pick public distribution, finish the listing and automated checks, request protected customer data if you need it, then submit for review.",
+      "evidence": [
+        "c2",
+        "c7",
+        "c10",
+        "c11",
+        "c12"
+      ]
+    }
+  ],
+  "prerequisites": [
+    {
+      "item": "A Shopify Partner account",
+      "why": "The Dev Dashboard and app creation both sit behind it, at every stage.",
+      "evidence": [
+        "c1"
+      ]
+    },
+    {
+      "item": "A free dev store in your organization",
+      "why": "Your only way to run a full install and token exchange before review.",
+      "evidence": [
+        "c4",
+        "c13"
+      ]
+    },
+    {
+      "item": "An https redirect URL on a domain you control",
+      "why": "Shopify only accepts fully-qualified https redirect URLs.",
+      "evidence": [
+        "c3"
+      ]
+    },
+    {
+      "item": "A written decision on public vs custom distribution",
+      "why": "The choice is permanent once made.",
+      "evidence": [
+        "c7"
+      ]
+    },
+    {
+      "item": "Payment method for the $19 USD App Store registration fee",
+      "why": "Only needed for the public stage, and only if you distribute to multiple merchants.",
+      "evidence": [
+        "c26"
+      ]
+    },
+    {
+      "item": "A short testing script for reviewers, under 2800 characters",
+      "why": "Needed at the public stage; the field truncates silently.",
+      "evidence": [
+        "c24"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create a Partner account",
+      "detail": "Sign up at partners.shopify.com, verify your email, and add organization business details. Pick the business details carefully, since they feed store creation and payouts.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Email verification and legal terms are yours.",
+      "done_when": "You can open dev.shopify.com/dashboard.",
+      "evidence": [
+        "c1"
+      ]
+    },
+    {
+      "title": "Create the app in the Dev Dashboard",
+      "detail": "Open dev.shopify.com/dashboard, go to Apps, create a new app, and enter a name and description. Do not put the word Shopify in the name.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Form filling inside your logged-in session.",
+      "done_when": "The app appears in the Apps list.",
+      "evidence": [
+        "c1"
+      ]
+    },
+    {
+      "title": "Choose the distribution method before you write code",
+      "detail": "On the app's Home, find the Distribution card and select a method. Choose custom if you only need one store or one Plus organization; choose public only if you intend to list on the App Store. There is no undo.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Irreversible business call, not a technical one.",
+      "done_when": "The card shows the chosen method.",
+      "evidence": [
+        "c5",
+        "c7"
+      ]
+    },
+    {
+      "title": "Create a dev store",
+      "detail": "In the Dev Dashboard, open Stores, choose Create store, pick Dev, pick a plan, and finish setup. Note the myshopify.com domain; it cannot be changed later.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Free and needs no payment.",
+      "done_when": "The store appears in Stores and you can log in to it.",
+      "evidence": [
+        "c4"
+      ]
+    },
+    {
+      "title": "Release a version with scopes and redirect URLs",
+      "detail": "Open the app, click Versions, then Release. Select the scopes you need in the Access section, and add your https redirect URLs under Redirect URLs. Click Release.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Dropdowns and URL fields only.",
+      "done_when": "The version shows as active with the scopes and URLs you entered.",
+      "evidence": [
+        "c3"
+      ]
+    },
+    {
+      "title": "Copy the client ID and client secret",
+      "detail": "Open the app's Settings page and copy both values. Put the secret only in server-side environment variables. Never commit it or ship it to a browser.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Reading values; you keep the secret safe.",
+      "done_when": "The server can read both from its environment.",
+      "evidence": [
+        "c2"
+      ]
+    },
+    {
+      "title": "Implement the authorization code flow",
+      "detail": "Redirect the merchant to https://{shop}/admin/oauth/authorize with client_id, scope, redirect_uri and a random state you store. On the callback, check state and hmac, then POST client_id, client_secret and code to https://{shop}.myshopify.com/admin/oauth/access_token. Send X-Shopify-Access-Token on later calls.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Straight code work against documented endpoints.",
+      "done_when": "Your callback stores an access token and one Admin API request succeeds.",
+      "evidence": [
+        "c18",
+        "c19"
+      ]
+    },
+    {
+      "title": "Install on your dev store and watch the first screen",
+      "detail": "From the app overview, click Install app and pick your dev store. The OAuth approval screen must appear before any other UI. Fix anything that shows first, because this exact behaviour is an App Store rule.",
+      "phase": "test",
+      "who": "together",
+      "who_note": "Browser clicks on your own store.",
+      "done_when": "Consent screen appears first, and you land in the app after approving.",
+      "evidence": [
+        "c23"
+      ]
+    },
+    {
+      "title": "Request protected customer data if your app touches customers",
+      "detail": "In the app, open Settings, then Access requests, then Manage next to Protected customer data. Select the data and fields, give reasons, fill in Data protection details, and save. On a dev store this takes effect without review; for a public app it is reviewed with your submission.",
+      "phase": "test",
+      "who": "together",
+      "who_note": "Agent drafts the reasons; you own the compliance statements.",
+      "done_when": "Customer queries stop returning null and stop erroring.",
+      "evidence": [
+        "c12",
+        "c13"
+      ]
+    },
+    {
+      "title": "Move to expiring tokens and a working refresh before launch",
+      "detail": "Request expiring offline tokens, store expires_in and refresh_token_expires_in, and refresh on a timer rather than on failure. Assume the refresh token expires 90 days out; refresh well inside that window.",
+      "phase": "go_public",
+      "who": "agent",
+      "who_note": "Token handling is ordinary code.",
+      "done_when": "A forced refresh returns a new access token and a new refresh token.",
+      "evidence": [
+        "c20",
+        "c21",
+        "c22"
+      ]
+    },
+    {
+      "title": "Submit for App Store review",
+      "detail": "Complete the listing, URLs, compliance webhooks, icon, contact and emergency contact, then run the automated checks until they pass. Write numbered testing steps in the instructions field, keeping under 2800 characters, and paste anything unusual on the first line. Pay the $19 USD App Store registration fee and submit.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent drafts listing and instructions; you pay and submit.",
+      "done_when": "Status moves to Submitted and you get the confirmation email.",
+      "evidence": [
+        "c2",
+        "c10",
+        "c11",
+        "c24",
+        "c26"
+      ]
+    }
+  ],
+  "oauth": {
+    "authorize_url": "https://{shop}/admin/oauth/authorize (add &grant_options[]=per-user for an online token)",
+    "token_url": "https://{shop}.myshopify.com/admin/oauth/access_token",
+    "pkce": "Not mentioned for the Admin API install flow. PKCE is documented only for Customer Account API customer sign-in. Do not assume the accounts.shopify.com discovery document applies here; Shopify describes shop_app:oauth apps as Sign in with Shop only, not Admin API access.",
+    "tokens": "Access tokens last 1 hour and refresh tokens 90 days; refreshing issues a new pair. Offline tokens for public apps must be expiring, and apps created on or after 1 December 2026 must use them. Online tokens end with the staff session.",
+    "redirect_rules": "Only fully-qualified https URLs. The redirect_uri you send must exactly match a URL configured on the released version. Localhost URLs are not accepted as written.",
+    "scopes": "Start with read scopes for the data you actually call. Some scopes are Shopify-approval-only, so declaring one before approval blocks the app version; request approval first. Customer personal data additionally needs protected customer data approval.",
+    "evidence": [
+      "c3",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c25",
+      "c28"
+    ]
+  },
+  "blockers": [
+    {
+      "problem": "Review rejects your app for showing any screen before the permission prompt.",
+      "why": "App Store rule 2.3.2 requires OAuth first, before any UI, on install and reinstall.",
+      "next": "Redirect straight to the authorize URL on load. Re-test with a fresh install on a dev store before resubmitting.",
+      "evidence": [
+        "c23"
+      ]
+    },
+    {
+      "problem": "You cannot submit: the Submit button is unavailable or says submission is limited.",
+      "why": "One new app in review at a time, and each published app needs 10 or more paid installs.",
+      "next": "Finish and publish the app already in the queue first, or withdraw it if it is only waiting on a reviewer. Install counts update once a day.",
+      "evidence": [
+        "c10",
+        "c11"
+      ]
+    },
+    {
+      "problem": "You want to apply for protected customer data and the option is greyed out.",
+      "why": "Applications are closed while the app is under review.",
+      "next": "Withdraw or wait for the outcome, then request access before the next submission. For dev-store testing, request it now without submitting.",
+      "evidence": [
+        "c12",
+        "c13"
+      ]
+    },
+    {
+      "problem": "Creating an app version fails with a scope or app_access validation error.",
+      "why": "The version declares a scope that needs Shopify approval first.",
+      "next": "Remove the scope, request approval for it through the documented path, then release a new version.",
+      "evidence": [
+        "c25"
+      ]
+    },
+    {
+      "problem": "You shared a custom install link or used limited visibility and merchants still cannot install.",
+      "why": "One community report says limited-visibility apps are still public apps and still need review; custom distribution is a documented review-free route.",
+      "next": "Use custom distribution for one store or one Plus organization, or send the app through review. Do not rebuild the same app as multiple custom apps to work around review.",
+      "evidence": [
+        "c5",
+        "c9"
+      ]
+    },
+    {
+      "problem": "Weeks pass with no reviewer assigned.",
+      "why": "Shopify said on 26 February 2026 that review times were longer than usual, and it publishes no duration.",
+      "next": "Do not resubmit; Shopify says that moves you to the back of the queue. Keep the app live and monitored while you wait.",
+      "evidence": [
+        "c14",
+        "c15",
+        "c16",
+        "c17"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "question": "How long public review actually takes today. Shopify publishes no figure, and 2026 developer reports range from about two weeks to more than a month per round.",
+      "find_out": "Watch the status banner in the Dev Dashboard, and read the current threads on the App Store board of community.shopify.dev."
+    },
+    {
+      "question": "Whether one person with no registered company can complete App Store registration and receive payouts.",
+      "find_out": "Start App Store registration in organization settings and read the business step and payout requirements before paying the fee."
+    },
+    {
+      "question": "Whether the Admin API install flow supports PKCE. Shopify’s docs don’t mention code_challenge for that flow.",
+      "find_out": "Read the current authorization code grant page for code_challenge or code_verifier, or ask on the community authentication board."
+    },
+    {
+      "question": "Whether the $19 USD registration fee is ever waived, and for whom.",
+      "find_out": "Check the payment screen; a waived-fee account shows a complete-registration option instead of a pay option."
+    },
+    {
+      "question": "Whether a limited-visibility app can avoid review in any case. One community answer says no, but it is a peer reply, not a policy page.",
+      "find_out": "Confirm with Partner Support before you plan a launch around an unlisted link."
+    },
+    {
+      "question": "Exact API rate limits for your plan. Limits are documented per API rather than in one place, and Shopify may reduce them temporarily.",
+      "find_out": "Read the GraphQL Admin API rate limits page for your store plan and use the rate limit calculator."
+    }
+  ],
+  "slug": "shopify",
+  "name": "Shopify",
+  "website": "https://www.shopify.com",
+  "note": "Shopify refers to the Shopify commerce platform and its developer app/OAuth setup.",
+  "official_domains": [
+    "shopify.com",
+    "shopify.dev",
+    "partners.shopify.com"
+  ],
+  "composio": {
+    "managed": false,
+    "url": "https://docs.composio.dev/toolkits/shopify",
+    "name": "Shopify"
+  },
+  "second_check": {
+    "ran": true,
+    "corrections": [
+      {
+        "before": "An unlisted (limited-visibility) public app still goes through Shopify review before it can be installed.",
+        "after": "One community reply says an unlisted public app still goes through review, but no policy page confirms it.",
+        "reason": "The only support is a single peer forum reply, and the guide's unknowns list treats this as unconfirmed."
+      },
+      {
+        "before": "Each already-published app needs 10 or more paid installs before you can submit another new app.",
+        "after": "Each already-published app needs 10 or more installs from active stores on paid Shopify plans before you can submit another new app.",
+        "reason": "The passage requires installs from active stores on paid plans, not 'paid installs' of the app."
+      },
+      {
+        "before": "The testing instructions field in the submission form holds 2800 characters and silently truncates longer text.",
+        "after": "One developer reports that the testing instructions field holds 2800 characters and silently truncates longer text.",
+        "reason": "A single developer forum post is stated as an established platform fact."
+      },
+      {
+        "before": "Commerce platform; apps install per merchant store under Shopify review.",
+        "after": "Commerce platform; apps install per merchant store, and public distribution requires Shopify review.",
+        "reason": "Custom-distribution apps install without review, so the blanket 'under Shopify review' is too broad."
+      },
+      {
+        "before": "You can install for one outside store with no review; reaching any merchant needs App Store review.",
+        "after": "You can install for one outside store with no review; reaching merchants at large needs App Store review.",
+        "reason": "Custom distribution reaches merchants (one store or a Plus organization) without review, so 'any merchant' overstates."
+      },
+      {
+        "before": "An unlisted public app is not a shortcut: it still goes to review.",
+        "after": "One community report says an unlisted public app still goes to review, but policy documentation does not confirm it.",
+        "reason": "The guide treats a peer forum reply as settled policy while its own unknowns list calls it unconfirmed."
+      },
+      {
+        "before": "Limited-visibility apps are still public apps and still need review; custom distribution is the only review-free route.",
+        "after": "One community report says limited-visibility apps are still public apps and still need review; custom distribution is a documented review-free route.",
+        "reason": "The only support for the limited-visibility rule is a peer forum reply, and 'only review-free route' is an inference from that report."
+      }
+    ]
+  },
+  "tests": [],
+  "research": {
+    "pages": [
+      {
+        "url": "https://ecomfieldguide.com/guides/shopify-app-review-timeline-what-to-expect/",
+        "title": "How Long Does Shopify App Review Take? (2026 Timeline)"
+      },
+      {
+        "url": "https://www.apideck.com/blog/how-to-create-a-shopify-public-oauth-app",
+        "title": "How to Create a Shopify Public OAuth App"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review.md",
+        "title": "Pass app review"
+      },
+      {
+        "url": "https://community.shopify.com/t/app-rejected-for-not-following-immediate-oauth-requirement-app-now-suspended/321793",
+        "title": "App Rejected for Not Following Immediate OAuth Requirement"
+      },
+      {
+        "url": "https://community.shopify.com/t/question-about-providing-a-test-account-for-shopify-app-review/727665",
+        "title": "Question About Providing a Test Account for Shopify App Review"
+      },
+      {
+        "url": "https://community.shopify.com/t/app-rejection-oauth-to-ask-for-scope-permissions-immediately-after-someone-adds-your-app/72655",
+        "title": "App Rejection"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review",
+        "title": "Pass app review"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+        "title": "Create an app"
+      },
+      {
+        "url": "https://shopify.dev/changelog/blog/sign-in-with-shop-storefront-apps?country=us&lang=en",
+        "title": "Sign in with Shop opens to storefront apps - Shopify developer blog"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+        "title": "Submit your app for review"
+      },
+      {
+        "url": "https://community.shopify.com/t/meet-shopify-app-market-review-oauth-approval-issue/335529",
+        "title": "Meet shopify app market review OAuth approval issue"
+      },
+      {
+        "url": "https://community.shopify.dev/t/unlisted-shopify-app-with-oauth-review-required-before-installation/33131",
+        "title": ""
+      },
+      {
+        "url": "https://accounts.shopify.com/.well-known/openid-configuration",
+        "title": "Published OAuth settings"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/distribution.md",
+        "title": "About app distribution"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/usage/access-scopes.md",
+        "title": "Shopify API access scopes"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens.md",
+        "title": "Access tokens"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps.md",
+        "title": "Authenticate a standalone or API-only app"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/authentication-authorization.md",
+        "title": "About app authentication"
+      },
+      {
+        "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+        "title": "Longer App Store Review Times: What You Need to Know - Shopify App Store - Shopify Developer Community Forums"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+        "title": "Work with protected customer data"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+        "title": "About the app review process"
+      },
+      {
+        "url": "https://www.shopify.com/partners",
+        "title": "Build. Earn. Grow. – Become a Shopify Partner Today - Shopify"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+        "title": "Revenue share for Shopify App Store developers"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+        "title": "Select a distribution method"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/distribution/visibility.md",
+        "title": "App listing visibility"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/build/stores/development-stores.md",
+        "title": "Dev stores"
+      },
+      {
+        "url": "https://help.shopify.com/en/partners/partner-program/getting-started.md",
+        "title": "Getting started with the Shopify Partner Program"
+      },
+      {
+        "url": "https://shopify.dev/docs/api/usage/limits.md",
+        "title": "Shopify API limits"
+      },
+      {
+        "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/authenticate-customers.md",
+        "title": "Authenticate customers with the Customer Account API"
+      },
+      {
+        "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+        "title": "App Store requirements"
+      },
+      {
+        "url": "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way.md",
+        "title": "App security updates: New protections on the way"
+      }
+    ],
+    "unreadable": [],
+    "searches": 6
+  },
+  "generated": {
+    "date": "2026-12-22",
+    "seconds": 94,
+    "models": {
+      "nebius:deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": 8
+    },
+    "usage": {
+      "input": 352279,
+      "cached": 172800,
+      "output": 40088,
+      "calls": 8,
+      "usd": 0.30758
+    },
+    "checked": {
+      "documented": 22,
+      "reported": 6,
+      "unconfirmed": 0
+    }
+  },
+  "review": {
+    "date": "2026-12-22",
+    "findings": [
+      {
+        "kind": "Corrected",
+        "text": "The $19 App Store registration fee. The agent knew it but cited the wrong page, so the second check removed it. It is back, with the right page."
+      },
+      {
+        "kind": "Added",
+        "text": "From 1 January 2027 the IP allowlist rule covers every custom app, not only new ones. The agent had only the November 2026 part."
+      },
+      {
+        "kind": "Corrected",
+        "text": "Steps that need your Shopify login, or show a client secret, were marked as work an agent could do alone."
+      },
+      {
+        "kind": "Could not verify",
+        "text": "Whether one person without a registered company can finish App Store registration."
+      }
+    ]
+  }
+}

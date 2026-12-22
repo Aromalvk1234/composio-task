@@ -1,0 +1,817 @@
+{
+  "oauth_support": "yes",
+  "tagline": "Google's email service; OAuth apps live in Google Cloud Console.",
+  "console_url": "https://console.developers.google.com/auth/clients",
+  "docs_url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Every app using Google OAuth needs an OAuth consent screen configured in the Google Cloud Console, under Google Auth platform.",
+      "source_url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "as_of": "",
+      "quote": "All apps using OAuth 2.0 require a consent screen configuration",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c2",
+      "text": "An External app in Testing status can have up to 100 test users listed on the consent screen.",
+      "source_url": "https://support.google.com/cloud/answer/15549945",
+      "as_of": "",
+      "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen.",
+      "source_title": "Manage App Audience - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c3",
+      "text": "Test-user authorizations expire seven days after consent, except when the app requests only name, email address and user profile (userinfo.email, userinfo.profile, openid).",
+      "source_url": "https://support.google.com/cloud/answer/15549945",
+      "as_of": "",
+      "quote": "Authorizations by a test user will expire seven days from the time of consent.",
+      "source_title": "Manage App Audience - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c4",
+      "text": "In Testing, an offline refresh token also expires with the 7-day grant, except when the app requests only name, email address and user profile scopes.",
+      "source_url": "https://support.google.com/cloud/answer/15549945",
+      "as_of": "",
+      "quote": "If your OAuth client requests an offline access type and receives a refresh token, that token will also expire.",
+      "source_title": "Manage App Audience - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c5",
+      "text": "The 100-new-user cap for unverified apps is counted over the whole life of the project and cannot be reset or raised.",
+      "source_url": "https://support.google.com/cloud/answer/15549945",
+      "as_of": "",
+      "quote": "The user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "source_title": "Manage App Audience - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c6",
+      "text": "An app requesting sensitive or restricted scopes without completed verification may show users an unverified-app warning screen.",
+      "source_url": "https://support.google.com/cloud/answer/7454865?hl=en",
+      "as_of": "",
+      "quote": "An unverified app is an app or Apps Script that requests a sensitive or restricted OAuth scope",
+      "source_title": "Unverified apps - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c7",
+      "text": "Personal mode is locked to the Google Account that created the app and needs no verification.",
+      "source_url": "https://support.google.com/cloud/answer/13464323",
+      "as_of": "",
+      "quote": "Personal mode apps are restricted exclusively to the creator's Google Account, do not require verification",
+      "source_title": "When is verification not needed - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c8",
+      "text": "Personal mode is a one-time selection, so choose it only if you will never add other users.",
+      "source_url": "https://support.google.com/cloud/answer/15549945",
+      "as_of": "",
+      "quote": "Personal mode is a one-time selection",
+      "source_title": "Manage App Audience - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c9",
+      "text": "Brand verification typically takes 2–3 business days when branding information has changed since the last approved OAuth consent screen verification.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "as_of": "",
+      "quote": "which typically takes 2-3 business days, if branding information has changed since the last approved OAuth consent",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c10",
+      "text": "Google expects restricted-scope verification to take 6 weeks. It says its estimates aren’t guaranteed.",
+      "source_url": "https://support.google.com/cloud/answer/13463817",
+      "as_of": "",
+      "quote": "deleting user data upon user request. | 6 weeks |",
+      "source_title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c11",
+      "text": "Restricted-scope apps that access, or have the capability to access, Google user data from or through a server must undergo an annual security assessment by an independent third-party assessor approved by Google.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "as_of": "",
+      "quote": "must undergo an annual security assessment from an independent, third-party assessor that is approved by Google",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c12",
+      "text": "Apps with restricted scopes must re-verify and reassess at least every 12 months.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "as_of": "",
+      "quote": "apps must be reverified for compliance and complete a security assessment at least every 12 months after your assessor's Letter of Assessment",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c13",
+      "text": "A public app using sensitive or restricted scopes must pass verification before it can use them with real users.",
+      "source_url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "as_of": "",
+      "quote": "If your public application uses scopes that permit access to certain user data, it must complete a verification process",
+      "source_title": "Choose Gmail API scopes",
+      "status": "documented"
+    },
+    {
+      "id": "c14",
+      "text": "Gmail's full-mailbox and read/modify/settings scopes sit on Google's restricted list, the heaviest review path.",
+      "source_url": "https://support.google.com/cloud/answer/13464325",
+      "as_of": "",
+      "quote": "https://mail.google.com/ (includes any usage of IMAP, SMTP, and POP3 protocols)",
+      "source_title": "Restricted Scopes - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c15",
+      "text": "APIs must be enabled in the API Console before their scopes can be added to a project.",
+      "source_url": "https://support.google.com/cloud/answer/13461325",
+      "as_of": "",
+      "quote": "Before you can add any Google product API scopes to your project, the respective APIs will need to be enabled through the API Console.",
+      "source_title": "Submitting your app for verification - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c16",
+      "text": "Gmail's approved use cases include email features such as mail merge and generative AI summaries.",
+      "source_url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+      "as_of": "",
+      "quote": "delayed sending of email or mail merge, or providing generative AI summaries",
+      "source_title": "Google Workspace user data and developer policy",
+      "status": "documented"
+    },
+    {
+      "id": "c17",
+      "text": "Brand verification requires a homepage on a domain you own and have verified.",
+      "source_url": "https://support.google.com/cloud/answer/13464321",
+      "as_of": "",
+      "quote": "The homepage must be hosted on a verified domain you own",
+      "source_title": "Verification requirements - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c18",
+      "text": "Verification needs a demo video showing the end-to-end flow, including the OAuth grant.",
+      "source_url": "https://support.google.com/cloud/answer/13464321",
+      "as_of": "",
+      "quote": "Must show the end-to-end flow of your app including the OAuth grant process",
+      "source_title": "Verification requirements - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c19",
+      "text": "Exceeding the new-user authorization rate shows users error 403 rate_limit_exceeded; quota-increase requests get an answer in about 5 business days.",
+      "source_url": "https://support.google.com/cloud/answer/9028764",
+      "as_of": "",
+      "quote": "you can request a rate limit quota increase for the application. Please expect a response in 5 business days.",
+      "source_title": "OAuth Application Rate Limits - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c20",
+      "text": "For desktop apps, which are public clients that cannot keep secrets confidential, Google says to always use PKCE when requesting authorization codes.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/native-app",
+      "as_of": "",
+      "quote": "Always use PKCE (Proof Key for Code Exchange) when requesting authorization codes.",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c21",
+      "text": "The redirect URI must exactly match one registered for the OAuth client, or you get redirect_uri_mismatch.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "as_of": "",
+      "quote": "The value must exactly match one of the authorized redirect URIs for the OAuth 2.0 client",
+      "source_title": "Required, call the from_client_secrets_file method to retrieve the client ID from a",
+      "status": "documented"
+    },
+    {
+      "id": "c22",
+      "text": "The token exchange is a POST with grant_type set to authorization_code.",
+      "source_url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+      "as_of": "",
+      "quote": "this field's value must be set to authorization_code",
+      "source_title": "Required, call the from_client_secrets_file method to retrieve the client ID from a",
+      "status": "documented"
+    },
+    {
+      "id": "c23",
+      "text": "One developer reported a quote above $30,000 for the security testing needed for restricted scopes.",
+      "source_url": "https://groups.google.com/a/chromium.org/g/chromium-extensions/c/pCRfJwM-9B8",
+      "as_of": "2021-02-10",
+      "quote": "I went through the entire process and received a quote of over $30,000 for security testing.",
+      "source_title": "Gmail API OAuth – This app is blocked",
+      "status": "reported"
+    },
+    {
+      "id": "c24",
+      "text": "An undated forum report describes waiting almost three months for Gmail OAuth approval, with two email exchanges.",
+      "source_url": "https://stackoverflow.com/questions/55784613/gmail-api-oauth-approval-been-waiting-almost-3-months",
+      "as_of": "",
+      "quote": "I have created the OAuth authorization with Google almost 3 months ago.",
+      "source_title": "Just a moment...",
+      "status": "reported"
+    },
+    {
+      "id": "c25",
+      "text": "Since 11 November 2026, Google Workspace MCP servers reject OAuth clients not marked as AI-agent clients; the rule was announced on 12 October 2026.",
+      "source_url": "https://developers.google.com/workspace/release-notes",
+      "as_of": "2026-10-12",
+      "quote": "Starting November 11, 2026, Google Workspace MCP servers will reject requests from any app or integration whose OAuth client is not marked as agentic",
+      "source_title": "",
+      "status": "documented"
+    },
+    {
+      "id": "c27",
+      "text": "Google charges nothing for the security assessment itself. You agree the price with the independent assessor.",
+      "source_url": "https://support.google.com/cloud/answer/13463817",
+      "as_of": "",
+      "quote": "The cost for such a service is agreed on between the developer and the assessor without any involvement from Google.",
+      "source_title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c26",
+      "text": "Google expects sensitive-scope verification to take 10 business days. Estimates aren’t guaranteed.",
+      "source_url": "https://support.google.com/cloud/answer/13463817",
+      "as_of": "",
+      "quote": "Additional Requirements for Specific API Scopes . | 10 Business days |",
+      "source_title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+      "status": "documented"
+    },
+    {
+      "id": "c28",
+      "text": "gmail.send is a sensitive scope, not a restricted one, so it takes the shorter review.",
+      "source_url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "as_of": "",
+      "quote": "https://www.googleapis.com/auth/gmail.send | Send email on your behalf.",
+      "source_title": "Choose Gmail API scopes",
+      "status": "documented"
+    }
+  ],
+  "verdict": {
+    "difficulty": "hard",
+    "headline": "Testing 100 users is straightforward, but reading or modifying Gmail needs Google's hardest review and, for a server-side app, an annual security assessment.",
+    "hands_on": "2–4 hours",
+    "public_effort": "1–3 days, plus the security assessment",
+    "wait": "2–3 business days for brand review, then 10 business days (sending only) or about 6 weeks (reading mail). Google says these aren’t guaranteed",
+    "cost": "No Google fee for the security assessment; you pay the assessor, and prices aren’t published",
+    "individual": "limited",
+    "individual_note": "Nothing on Google's pages requires a company, but you must own a verified domain for brand verification and, for a server-side app, fund an annual third-party security assessment whose price Google does not publish.",
+    "evidence": [
+      "c2",
+      "c5",
+      "c10",
+      "c11",
+      "c13",
+      "c17",
+      "c23",
+      "c26",
+      "c27",
+      "c28"
+    ]
+  },
+  "stages": [
+    {
+      "stage": "just_me",
+      "access": "open",
+      "summary": "A Personal-mode project connects only the Google Account that created it, with no verification, no user cap and no 7-day expiry. It cannot be shared with anyone else.",
+      "to_get_here": "Create the project and OAuth client from Google's Personal mode onboarding page, and accept that this choice is final.",
+      "evidence": [
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "stage": "test_users",
+      "access": "limited",
+      "summary": "Up to 100 listed test users can connect and each sees an unverified-app warning; their grants and refresh tokens expire 7 days after consent unless the app requests only name, email and profile scopes. Unverified apps are also capped at 100 new users for the project's lifetime.",
+      "to_get_here": "Set user type External, status Testing, and add each tester's Google Account to the test user list.",
+      "evidence": [
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ]
+    },
+    {
+      "stage": "public",
+      "access": "gated",
+      "summary": "Anyone with a Google Account can connect only after Google verifies your scopes; restricted Gmail scopes also need an approved annual security assessment. Until then, users hit the unverified-app screen and the 100-user cap.",
+      "to_get_here": "Publish the app to production, supply the homepage, privacy policy and demo video, and submit for verification.",
+      "evidence": [
+        "c5",
+        "c6",
+        "c9",
+        "c10",
+        "c11",
+        "c13",
+        "c17",
+        "c18"
+      ]
+    }
+  ],
+  "prerequisites": [
+    {
+      "item": "A Google Account and a Google Cloud project",
+      "why": "OAuth clients and the consent screen are configured per project, from the first connection onward.",
+      "evidence": [
+        "c1"
+      ]
+    },
+    {
+      "item": "The Gmail API enabled on that project",
+      "why": "Scopes cannot be added until the API is enabled, which blocks testing.",
+      "evidence": [
+        "c15"
+      ]
+    },
+    {
+      "item": "A domain you own, with a real homepage and a privacy policy on the same domain",
+      "why": "Needed for brand verification before the public stage; not needed for test users.",
+      "evidence": [
+        "c17"
+      ]
+    },
+    {
+      "item": "A short screen recording of the full OAuth flow with the consent screen",
+      "why": "Required to submit for verification before the public stage.",
+      "evidence": [
+        "c18"
+      ]
+    },
+    {
+      "item": "Budget for a third-party security assessment",
+      "why": "Required for restricted Gmail scopes and renewed yearly; assessor fees are not published by Google.",
+      "evidence": [
+        "c11",
+        "c23"
+      ]
+    },
+    {
+      "item": "A separate project for development and one for production",
+      "why": "Keeps test-user limits and pending scopes away from the app real users touch.",
+      "evidence": []
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create the Cloud project and configure the consent screen",
+      "detail": "Sign in to the Google Cloud Console with the account that will own the app. Create a project, then open Google Auth platform > Branding and click Get Started. Enter app name, user support email and developer contact email, and accept the API Services User Data Policy.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "Requires your Google sign-in and a policy agreement in your name.",
+      "done_when": "Branding shows your app name and the consent screen exists.",
+      "evidence": [
+        "c1"
+      ]
+    },
+    {
+      "title": "Choose the user type",
+      "detail": "Pick Personal if only your own account will ever connect. Pick Internal if every user is in your own Google Workspace organisation. Pick External to serve anyone, knowing it starts in Testing.",
+      "phase": "set_up",
+      "who": "you",
+      "who_note": "The choice is a product and legal decision, and Personal mode is final.",
+      "done_when": "The Audience page shows the user type you intend to keep.",
+      "evidence": [
+        "c7",
+        "c8"
+      ]
+    },
+    {
+      "title": "Enable the Gmail API",
+      "detail": "Open the API Library, search for Gmail API, select it and click Enable. Enable billing if the console asks for it.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Agent can locate the right page; you must be signed in to click Enable.",
+      "done_when": "The Gmail API shows as enabled for the project.",
+      "evidence": [
+        "c15"
+      ]
+    },
+    {
+      "title": "Create the OAuth client and register your redirect URI",
+      "detail": "On the Clients page choose Create client, pick Web application, and add the exact redirect URI your code will use. For local development the Google guide uses http://localhost:8080. Copy the client ID and secret into your environment variables.",
+      "phase": "set_up",
+      "who": "together",
+      "who_note": "Agent can draft the URIs and config; you click Create in the console.",
+      "done_when": "The client appears with a client ID and the redirect URI listed character for character.",
+      "evidence": [
+        "c21"
+      ]
+    },
+    {
+      "title": "Code the authorization flow with PKCE",
+      "detail": "Send the user to the Google authorization endpoint with client_id, redirect_uri, response_type=code, scope, code_challenge and code_challenge_method=S256. Exchange the returned code at the token endpoint with grant_type=authorization_code. Request access_type=offline if you need a refresh token.",
+      "phase": "set_up",
+      "who": "agent",
+      "who_note": "Ordinary coding work with no identity, payment or legal call.",
+      "done_when": "A token response comes back and a test Gmail API call succeeds.",
+      "evidence": [
+        "c20",
+        "c22"
+      ]
+    },
+    {
+      "title": "Add test users and connect your own account",
+      "detail": "On the Audience page click Add users and enter each Google Account that will test. Sign in as one of them, click through the unverified-app warning, and confirm the Gmail call works.",
+      "phase": "test",
+      "who": "together",
+      "who_note": "Agent scripts the test; you sign in and consent as the account holder.",
+      "done_when": "Your account appears under third-party access and the API call returns data.",
+      "evidence": [
+        "c2",
+        "c3",
+        "c6"
+      ]
+    },
+    {
+      "title": "Re-consent before the 7-day limit bites",
+      "detail": "Treat every test refresh token as dead after 7 days. Add a re-consent path and watch for failures so a long-running agent does not silently lose access.",
+      "phase": "test",
+      "who": "agent",
+      "who_note": "Pure code change: handle expired grants and re-prompt.",
+      "done_when": "The agent re-prompts cleanly when a token is rejected.",
+      "evidence": [
+        "c3",
+        "c4"
+      ]
+    },
+    {
+      "title": "Build the public-facing pieces",
+      "detail": "Publish a homepage on a domain you have verified that explains what the app does, a privacy policy on that same domain, and a terms of service link. Record a video of the whole flow, including the consent screen showing exactly the scopes you request.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent can draft the pages and script the video; you own the domain and the claims.",
+      "done_when": "All three links load publicly and the video plays without signing in.",
+      "evidence": [
+        "c17",
+        "c18"
+      ]
+    },
+    {
+      "title": "Mark the client as an AI-agent client if you call Workspace MCP servers",
+      "detail": "In Google Auth Platform > Clients, select Use this client for an AI-powered agent on the OAuth client your agent uses. Since 11 November 2026 unmarked clients are rejected by Google Workspace MCP servers.",
+      "phase": "go_public",
+      "who": "together",
+      "who_note": "Agent identifies the client; you flip the setting and create a new client if needed.",
+      "done_when": "The client shows the agent designation and MCP calls succeed.",
+      "evidence": [
+        "c25"
+      ]
+    },
+    {
+      "title": "Publish and submit for verification",
+      "detail": "Click Publish app to move from Testing to In production. Then click Prepare for Verification, add a scope justification for each sensitive or restricted scope, paste the video link, and click Submit for Verification. Watch the project owners' and editors' inboxes for reviewer emails.",
+      "phase": "go_public",
+      "who": "you",
+      "who_note": "Final submission and policy acceptance are yours, and reviewer mail goes to you.",
+      "done_when": "The Verification Center shows your submission as pending.",
+      "evidence": [
+        "c13",
+        "c18"
+      ]
+    },
+    {
+      "title": "Line up the security assessment and a review date",
+      "detail": "If you requested restricted Gmail scopes, get a quote from a Google-approved assessor and assume reassessment every 12 months. Do not promise users a launch date until verification is confirmed.",
+      "phase": "go_public",
+      "who": "you",
+      "who_note": "Requires payment decisions and a contract with an assessor.",
+      "done_when": "An assessor is booked and renewal dates are on your calendar.",
+      "evidence": [
+        "c11",
+        "c12",
+        "c23"
+      ]
+    }
+  ],
+  "oauth": {
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token_url": "https://oauth2.googleapis.com/token",
+    "pkce": "Supported and recommended for native apps: code_challenge plus code_challenge_method=S256, verifier 43–128 characters. Google’s guide for desktop apps says to always use it.",
+    "tokens": "Access tokens carry expires_in seconds. In Testing, grants and their refresh tokens expire after 7 days. Production refresh tokens last longer but can be withdrawn, and a Gmail-scope token can break when the user changes password — re-check the refresh-token list on the OAuth 2.0 overview before relying on long-lived tokens.",
+    "redirect_rules": "Must exactly match a registered redirect URI, or you get redirect_uri_mismatch. Google's web-server guide uses http://localhost:8080 for local testing. Changing product name or adding redirect URLs after verification means verifying again.",
+    "scopes": "Start with the narrowest Gmail scope that does the job. Reading or modifying mail, settings and the full mailbox uses restricted scopes such as mail.google.com, gmail.readonly, gmail.modify and gmail.compose, which bring the security assessment. The Gmail scope page describes mail merge and generative AI summaries as acceptable uses. If your app only sends mail, gmail.send is sensitive, not restricted.",
+    "evidence": [
+      "c14",
+      "c16",
+      "c20",
+      "c21",
+      "c22",
+      "c13",
+      "c28"
+    ]
+  },
+  "blockers": [
+    {
+      "problem": "Users see \"unverified app\" or sign-in gets disabled while you are launching.",
+      "why": "The app requests sensitive or restricted scopes that are not verified yet, or your code asks for a scope you never listed on the consent screen.",
+      "next": "Compare the scopes in code with Data Access, submit verification, and reply on the reviewer's last email thread if the screen persists.",
+      "evidence": [
+        "c6",
+        "c13"
+      ]
+    },
+    {
+      "problem": "New sign-ins stop after 100 users and you cannot reset the count.",
+      "why": "The unverified-app cap counts every new user for the life of the project.",
+      "next": "Verify before launch, keep a separate development project, and move early users onto the verified production project.",
+      "evidence": [
+        "c5"
+      ]
+    },
+    {
+      "problem": "The review sits for weeks with no reply.",
+      "why": "Google expects about 6 weeks for restricted scopes, and the clock depends on how quickly you answer reviewers.",
+      "next": "Check the inboxes of all project owners and editors, including spam, and answer the reviewer directly.",
+      "evidence": [
+        "c10",
+        "c11"
+      ]
+    },
+    {
+      "problem": "The security assessment quote is far larger than your budget.",
+      "why": "Restricted scopes need an annual assessment by a Google-approved third-party assessor, and Google publishes no price.",
+      "next": "Get quotes from several approved assessors before you commit to Gmail read access, or redesign around narrower scopes.",
+      "evidence": [
+        "c11",
+        "c23"
+      ]
+    },
+    {
+      "problem": "Your agent's MCP calls are rejected after previously working.",
+      "why": "Workspace MCP servers now refuse OAuth clients that are not marked as AI-agent clients.",
+      "next": "Create a new client marked for AI agents in Google Auth Platform > Clients and redeploy with that client ID.",
+      "evidence": [
+        "c25"
+      ]
+    },
+    {
+      "problem": "Users see error 403 rate_limit_exceeded during a launch spike.",
+      "why": "There is a new-user authorization rate limit on top of the total cap, and it applies to verified apps too.",
+      "next": "Request a rate-limit quota increase in the console and expect an answer in about 5 business days.",
+      "evidence": [
+        "c19"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "question": "Does Google charge anything for verification or for the Gmail API itself? The setup page mentions enabling billing but no fee is published.",
+      "find_out": "Check the Google Cloud pricing page for the Gmail API and the Verification Center for any billing step on your own project."
+    },
+    {
+      "question": "What the security assessment actually costs today — the only figure found is a 2021 forum report above $30,000.",
+      "find_out": "Ask two or three Google-empanelled assessors for a written quote for your scope set."
+    },
+    {
+      "question": "Whether one person trading without a registered company passes brand verification, given only domain and homepage requirements are published.",
+      "find_out": "Submit brand verification early with a solo-owner domain and see what reviewers ask for."
+    }
+  ],
+  "slug": "gmail",
+  "name": "Gmail",
+  "website": "https://mail.google.com",
+  "note": "Gmail is Google's email service; OAuth clients for it are created in the Google Cloud Console, and Gmail API access uses Google's OAuth consent/verification system rather than a separate Gmail developer program.",
+  "official_domains": [
+    "google.com",
+    "gmail.com",
+    "developers.google.com",
+    "support.google.com",
+    "cloud.google.com"
+  ],
+  "composio": {
+    "managed": true,
+    "url": "https://docs.composio.dev/toolkits/gmail",
+    "name": "Gmail"
+  },
+  "second_check": {
+    "ran": true,
+    "corrections": [
+      {
+        "before": "Test-user authorizations expire 7 days after consent.",
+        "after": "Test-user authorizations expire seven days after consent, except when the app requests only name, email address and user profile (userinfo.email, userinfo.profile, openid).",
+        "reason": "The passage states an explicit exception to the 7-day expiry for apps requesting only name, email and profile scopes, which the claim drops."
+      },
+      {
+        "before": "In Testing, an offline refresh token expires with the 7-day grant.",
+        "after": "In Testing, an offline refresh token also expires with the 7-day grant, except when the app requests only name, email address and user profile scopes.",
+        "reason": "The passage calls the basic-profile case the \"only exception to this behavior,\" so the refresh-token expiry is not universal as claimed."
+      },
+      {
+        "before": "An app requesting sensitive or restricted scopes without completed verification shows users an unverified-app screen.",
+        "after": "An app requesting sensitive or restricted scopes without completed verification may show users an unverified-app warning screen.",
+        "reason": "The page says users of unverified apps \"might get warnings based on the OAuth scopes you're using,\" not that the screen is guaranteed."
+      },
+      {
+        "before": "Brand verification typically takes 2–3 business days.",
+        "after": "Brand verification typically takes 2–3 business days when branding information has changed since the last approved OAuth consent screen verification.",
+        "reason": "The 2–3 business day figure is given only for the case where branding information has changed since the last approved verification."
+      },
+      {
+        "before": "Restricted scopes require an annual security assessment by a Google-approved independent assessor.",
+        "after": "Restricted-scope apps that access, or have the capability to access, Google user data from or through a server must undergo an annual security assessment by an independent third-party assessor approved by Google.",
+        "reason": "The passage attaches the annual assessment to the condition that the app accesses Google user data from or through a server."
+      },
+      {
+        "before": "Google says to always use PKCE when requesting authorization codes.",
+        "after": "For desktop apps, which are public clients that cannot keep secrets confidential, Google says to always use PKCE when requesting authorization codes.",
+        "reason": "The \"always use PKCE\" instruction appears in the desktop/public-client client-creation step, not as a general rule for every app type."
+      },
+      {
+        "before": "2–3 business days brand review, then several weeks",
+        "after": "2–3 business days brand review (when branding information has changed), then a restricted-scope review that can take several weeks",
+        "reason": "Google gives the 2–3 day brand figure only for the case where branding changed since the last approved verification."
+      },
+      {
+        "before": "Testing 100 users is straightforward, but reading or modifying Gmail needs Google's hardest review and an annual security assessment.",
+        "after": "Testing 100 users is straightforward, but reading or modifying Gmail needs Google's hardest review and, for a server-side app, an annual security assessment.",
+        "reason": "The annual security assessment applies to apps that access Google user data from or through a server, a condition the headline drops."
+      },
+      {
+        "before": "their grants and refresh tokens die after 7 days",
+        "after": "their grants and refresh tokens expire 7 days after consent unless the app requests only name, email and profile scopes",
+        "reason": "The 7-day expiry has a documented exception for apps requesting only basic profile scopes."
+      },
+      {
+        "before": "Nothing on Google's pages requires a company, but you must own a verified domain and fund an annual third-party security assessment whose price Google does not publish.",
+        "after": "Nothing on Google's pages requires a company, but you must own a verified domain for brand verification and, for a server-side app, fund an annual third-party security assessment whose price Google does not publish.",
+        "reason": "The assessment is required for apps that reach Google user data from or through a server, not for every restricted-scope app."
+      },
+      {
+        "before": "Whether a Personal-mode project can ever be converted to External, and what happens to existing grants if you try.",
+        "after": "Whether a Google Workspace admin must still configure restricted Workspace scopes for a Personal-mode app, even though Google's docs say the Personal user type cannot be changed to External or Internal.",
+        "reason": "Google's pages already settle that Personal mode is a one-time selection that cannot be converted, so it should not be listed as an open question."
+      }
+    ]
+  },
+  "tests": [
+    {
+      "date": "2026-12-22",
+      "by": "agent",
+      "what": "Sent a request with a made-up client ID to the sign-in address",
+      "result": "The sign-in address responds (HTTP 200)",
+      "ok": true
+    }
+  ],
+  "research": {
+    "pages": [
+      {
+        "url": "https://developers.google.com/merchant/api/guides/accounts/test-accounts",
+        "title": ""
+      },
+      {
+        "url": "https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen?hl=en",
+        "title": ""
+      },
+      {
+        "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+        "title": ""
+      },
+      {
+        "url": "https://developers.google.com/health/setup",
+        "title": ""
+      },
+      {
+        "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+        "title": ""
+      },
+      {
+        "url": "https://developers.google.com/data-manager/api/devguides/concepts/oauth-verification",
+        "title": ""
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+        "title": "Unverified apps - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/13463817",
+        "title": "Frequently Asked Questions - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/13463073?visit_id=639335464870251813-3461801149&rd=1",
+        "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+        "title": "Choose Gmail API scopes"
+      },
+      {
+        "url": "https://workspace.google.com/blog/developers-practitioners/customize-google-workspace-with-add-ons",
+        "title": "Customize Google Workspace with Add-ons | Google Workspace Blog"
+      },
+      {
+        "url": "https://groups.google.com/a/chromium.org/g/chromium-extensions/c/pCRfJwM-9B8",
+        "title": "Gmail API OAuth – This app is blocked"
+      },
+      {
+        "url": "https://workspace.google.com/blog/product-announcements/elevating-user-trust-in-our-api-ecosystems",
+        "title": "Elevating user trust in our API ecosystem | Google Workspace Blog"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/13464321",
+        "title": "Verification requirements - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+        "title": "Required, call the from_client_secrets_file method to retrieve the client ID from a"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/13464323",
+        "title": "When is verification not needed - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/15549945",
+        "title": "Manage App Audience - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://stackoverflow.com/questions/55784613/gmail-api-oauth-approval-been-waiting-almost-3-months",
+        "title": "Just a moment..."
+      },
+      {
+        "url": "https://developers.google.com/identity/protocols/oauth2/native-app",
+        "title": ""
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/13461325",
+        "title": "Submitting your app for verification - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/9028764",
+        "title": "OAuth Application Rate Limits - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://support.google.com/cloud/answer/13464325",
+        "title": "Restricted Scopes - Google Cloud Platform Console Help"
+      },
+      {
+        "url": "https://developers.google.com/identity/protocols/oauth2",
+        "title": "Using OAuth 2.0 to Access Google APIs"
+      },
+      {
+        "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+        "title": "Google Workspace user data and developer policy"
+      },
+      {
+        "url": "https://developers.google.com/workspace/release-notes",
+        "title": ""
+      },
+      {
+        "url": "https://www.indiehackers.com/post/google-oauth-verification-process-is-quite-long-e3862a8d9e",
+        "title": "Just a moment..."
+      },
+      {
+        "url": "https://developers.google.com/workspace/gmail/api/guides",
+        "title": "Gmail API overview"
+      }
+    ],
+    "unreadable": [],
+    "searches": 4
+  },
+  "generated": {
+    "date": "2026-12-22",
+    "seconds": 67,
+    "models": {
+      "nebius:deepseek-ai/DeepSeek-V4.1-Flash-1017-fast": 7
+    },
+    "usage": {
+      "input": 242486,
+      "cached": 107520,
+      "output": 38316,
+      "calls": 7,
+      "usd": 0.23746
+    },
+    "checked": {
+      "documented": 26,
+      "reported": 2,
+      "unconfirmed": 0
+    }
+  },
+  "review": {
+    "date": "2026-12-22",
+    "findings": [
+      {
+        "kind": "Corrected",
+        "text": "Review time. The guide said “several weeks”, but Google’s FAQ gives 2–3 business days, 10 business days and 6 weeks for its three reviews."
+      },
+      {
+        "kind": "Corrected",
+        "text": "An app that only sends mail takes the shorter, sensitive-scope review. The guide had listed this as unknown."
+      },
+      {
+        "kind": "Could not verify",
+        "text": "What a security assessment costs today. Google leaves the price to the assessor."
+      }
+    ]
+  }
+}
