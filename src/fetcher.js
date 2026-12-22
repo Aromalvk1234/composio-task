@@ -191,6 +191,10 @@ export async function findOAuthMetadata(domains) {
   return found.filter((p) => p && !seen.has(p.key) && seen.add(p.key)).slice(0, 3);
 }
 
+// Sites on free app hosts have no known author, and some are AI-written guides like this one.
+// Reading those would let one guide's mistakes, or our own, come back as evidence.
+export const isAnonymousSite = (url) => { try { return /\.(vercel\.app|netlify\.app|onrender\.com|pages\.dev|workers\.dev|herokuapp\.com|replit\.app|lovable\.app|fly\.dev|web\.app)$/i.test(new URL(url).hostname); } catch { return false; } };
+
 export async function searchWeb(query, { domains = [], max = 8 } = {}) {
   const headers = { 'content-type': 'application/json' };
   if (config.tavilyKey) headers.authorization = `Bearer ${config.tavilyKey}`;
@@ -200,5 +204,5 @@ export async function searchWeb(query, { domains = [], max = 8 } = {}) {
   const r = await fetch('https://api.tavily.com/search', { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(25_000) });
   if (!r.ok) throw new Error(`Search is unavailable (HTTP ${r.status})`);
   const j = await r.json();
-  return (j.results || []).map((x) => ({ url: x.url, title: x.title, snippet: (x.content || '').slice(0, 260) }));
+  return (j.results || []).filter((x) => !isAnonymousSite(x.url)).map((x) => ({ url: x.url, title: x.title, snippet: (x.content || '').slice(0, 260) }));
 }

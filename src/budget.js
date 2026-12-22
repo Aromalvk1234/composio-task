@@ -30,7 +30,8 @@ const redisLedger = {
   total: async () => Number(await redis('GET', 'spend')) || 0,
 };
 
-export function createBudget({ limit = config.budgetUsd, until = config.paidUntil, now = Date.now, file = LEDGER, ledger = durable ? redisLedger : fileLedger(file) } = {}) {
+// Naming a file always uses that file, so tests can't add to the real total.
+export function createBudget({ limit = config.budgetUsd, until = config.paidUntil, now = Date.now, file, ledger = durable && !file ? redisLedger : fileLedger(file || LEDGER) } = {}) {
   return {
     total: () => ledger.total(),
     async reserve(model, inputChars, maxOutput) {

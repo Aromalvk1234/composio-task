@@ -4,7 +4,7 @@ Before users can connect an app through OAuth, the provider has to accept the de
 
 Consent Path answers that. Look up an app to get a guide, or enter any app name or website and watch an agent research it and write one.
 
-**Live site:** _link to be added_
+**Live site:** https://consent-path.onrender.com (the first visit can take about a minute to load)
 
 Each guide covers:
 
@@ -73,6 +73,7 @@ Key facts in the eight guides were compared with the providers' docs again, usin
 | Gmail's review was "several weeks", though Google publishes figures | Now 2–3 business days, 10 business days or 6 weeks, depending on the review |
 | Vimeo and Xero guides had no sign-in addresses, because the reader couldn't open their docs | Better page reading, and the agent reads OAuth settings that providers publish |
 | In a live test with `pipedrive.com`, 24 of 25 facts were labelled Reported, because Pipedrive's docs are on readme.io | Such a site now counts as official if its name matches and the provider links to it |
+| A live test with `calendly.com` opened another person's AI-written guide, though it cited nothing from it | Sites on free app hosts, including this one, are no longer read |
 
 Still unverified: what a Gmail security assessment costs today, Xero's certification checklist, and whether Klaviyo's reviews have restarted.
 

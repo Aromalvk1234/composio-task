@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { fetchRaw, findOAuthMetadata, openPage, parsePublicUrl, searchWeb } from './fetcher.js';
+import { fetchRaw, findOAuthMetadata, isAnonymousSite, openPage, parsePublicUrl, searchWeb } from './fetcher.js';
 import { applyReview, checkClaims, cleanReferences, evidenceSummary, findPage, passage, sourceKind, stripClaimIds } from './verify.js';
 import { claimSchema, guideSchema, identitySchema, reviewSchema } from './schema.js';
 import { lookupToolkit, slugify } from './directory.js';
@@ -173,6 +173,7 @@ export async function generateGuide(query, { onEvent = () => {}, client, fetcher
 
   async function runTool(name, args) {
     if (name === 'open_page') {
+      if (isAnonymousSite(String(args.url))) return { error: 'This site has no known author, so it can’t be used as a source.' };
       const known = findPage(pages, String(args.url));
       if (!known && attempts.length >= MAX_PAGES) return { error: 'Page limit reached. Write up what you have.' };
       say('open', String(args.url));
@@ -254,6 +255,7 @@ You have at most 4 rounds of tool calls, so ask for everything you need at once,
 - Write for the reader, never about your research. Don't say "I", "this session" or "pages read". Say "Not published" or "Not confirmed".
 - The headline must say how a developer first reaches real outside users. If that works without review, say so, and call a marketplace listing optional or separate.
 - Under "test users", include every route to outside users that skips full public review, such as unlisted links, or custom, private or single-customer distribution, with their limits.
+- Finding no review, fee or limit is not proof there is none. Write "None published" unless a claim says there is none.
 - When a term or rule has an 'or' or an exception, keep it. Never turn it into a stricter rule.
 - Cite the page that actually states each fact. Put one fact in each claim.
 - hands_on and public_effort are working time only. Leave out waiting for reviews.

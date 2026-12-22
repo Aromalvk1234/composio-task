@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchRaw, htmlToText, markdownPage, isPublicAddress, parsePublicUrl } from '../src/fetcher.js';
+import { fetchRaw, htmlToText, isAnonymousSite, markdownPage, isPublicAddress, parsePublicUrl } from '../src/fetcher.js';
 
 test('private and special addresses are refused', () => {
   for (const ip of ['127.0.0.1', '10.1.2.3', '172.20.0.1', '192.168.1.1', '169.254.169.254', '100.64.1.1', '0.0.0.0', '::1', 'fe80::1', 'fd00::1', '::ffff:127.0.0.1', '64:ff9b::7f00:1', '2002:7f00:1::']) assert.equal(isPublicAddress(ip), false, ip);
@@ -24,4 +24,11 @@ test('links are found in unquoted HTML and in Markdown', () => {
   const m = markdownPage('# Review\nSee [the rules](/rules.md#top) first.', 'https://a.com/docs/x');
   assert.equal(m.title, 'Review');
   assert.deepEqual(m.links, [{ url: 'https://a.com/rules.md', label: 'the rules' }]);
+});
+
+test('sites on free app hosts are not used as sources', () => {
+  assert.ok(isAnonymousSite('https://some-guide.vercel.app/plan/acme'));
+  assert.ok(isAnonymousSite('https://consent-path.onrender.com/g/acme'), 'our own guides included');
+  assert.ok(!isAnonymousSite('https://vercel.com/docs'));
+  assert.ok(!isAnonymousSite('https://acme.readme.io/docs'));
 });
