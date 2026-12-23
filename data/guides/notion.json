@@ -238,7 +238,7 @@
     "wait": "5-10 business days to hear back after submitting a listing",
     "cost": "Not confirmed. No fee appears in the docs for building, connecting or listing.",
     "individual": "unknown",
-    "individual_note": "Every step is tied to a Notion account and workspace, and no page requires a company or legal entity, but none confirms a solo developer can list.",
+    "individual_note": "We created a connection for any workspace from a personal account, and the form didn’t ask for a company. Whether a solo developer can list on the Marketplace is not confirmed.",
     "evidence": [
       "c1",
       "c5",
@@ -328,7 +328,7 @@
   "steps": [
     {
       "title": "Set up a workspace you own",
-      "detail": "Sign in to Notion and create or join a workspace where you are a full workspace owner. Switch to that workspace in the sidebar, and confirm in the portal which workspace the connection is tied to, since the sources disagree on whether the build workspace can be changed later.",
+      "detail": "Sign in to Notion and create or join a workspace where you are a full workspace owner. Switch to that workspace in the sidebar, because the setup form says the development workspace can’t be changed later.",
       "phase": "set_up",
       "who": "you",
       "who_note": "Account creation and ownership are identity-bound; the agent cannot sign up or hold owner rights.",
@@ -364,7 +364,7 @@
     },
     {
       "title": "Set capabilities and copy credentials",
-      "detail": "On the Configuration tab, tick only the content, comment and user capabilities your agent needs. Then copy the OAuth client ID and client secret and put them in environment variables.",
+      "detail": "On the Configuration tab, tick only the content, comment and user capabilities your agent needs. Do this before sending anyone the link: the New connection form doesn’t ask about capabilities, and our test connection requested page editing and user emails. Then copy the OAuth client ID and client secret and put them in environment variables.",
       "phase": "set_up",
       "who": "together",
       "who_note": "The agent reads the form and writes the values into env vars, not source code.",
@@ -376,7 +376,7 @@
     },
     {
       "title": "Send users to the authorization URL",
-      "detail": "Link users to https://api.notion.com/v1/oauth/authorize with client_id, redirect_uri, response_type=code, owner=user and a state value. Notion shows the capability prompt and the page picker, then redirects to your URI with code, or with error=access_denied if the user cancels.",
+      "detail": "Link users to https://api.notion.com/v1/oauth/authorize with client_id, redirect_uri, response_type=code, owner=user and a state value. Notion shows the capability prompt, a notice that it doesn’t review third-party connections, and the page picker, then redirects to your URI with code, or with error=access_denied if the user cancels.",
       "phase": "set_up",
       "who": "agent",
       "who_note": "Pure code and configuration; nothing identity-bound.",
@@ -387,7 +387,7 @@
     },
     {
       "title": "Exchange the code and handle refresh",
-      "detail": "POST the code to https://api.notion.com/v1/oauth/token with HTTP Basic auth of client ID and secret, grant_type=authorization_code, the code, and redirect_uri when it was sent in the authorize URL. Store access_token and refresh_token; on refresh, store the new pair.",
+      "detail": "POST the code to https://api.notion.com/v1/oauth/token with HTTP Basic auth of client ID and secret, grant_type=authorization_code, the code, and redirect_uri when it was sent in the authorize URL. Store access_token and refresh_token; on refresh, replace both, because in our test the old access token stopped working straight away. A code works only once.",
       "phase": "set_up",
       "who": "agent",
       "who_note": "Server-side code; the agent writes and tests it.",
@@ -452,8 +452,8 @@
     "authorize_url": "https://api.notion.com/v1/oauth/authorize",
     "token_url": "https://api.notion.com/v1/oauth/token",
     "pkce": "Not mentioned for the REST OAuth flow; no code_challenge parameter is documented. PKCE with S256 is mandatory only for Notion's MCP server clients.",
-    "tokens": "The token response returns access_token and refresh_token, and refreshing issues a new pair. The lifetime of a standard OAuth access token is not published; handle 401 by refreshing.",
-    "redirect_rules": "Register URIs in the connection settings before users authorize. redirect_uri is required in the token request if it was sent in the authorize URL or if more than one URI is registered. HTTPS and localhost rules are not published.",
+    "tokens": "The token response returns access_token and refresh_token, and refreshing issues a new pair. In our test, refreshing made the old access token fail with 401 immediately, and no expires_in was returned. The lifetime isn’t published, so handle 401 by refreshing, and don’t let two jobs refresh the same connection at once.",
+    "redirect_rules": "Register URIs in the connection settings before users authorize. redirect_uri is required in the token request if it was sent in the authorize URL or if more than one URI is registered. HTTPS and localhost rules are not published, but in our test the form accepted http://localhost with a port and changed http://example.com to https://.",
     "scopes": "There are no OAuth scope strings. Access is set as capabilities on the connection: read, update and insert content; read and insert comments; and user information with or without email addresses. Ask for the minimum, and expect users to re-authorize if you change them. Which capabilities need extra review is not published.",
     "evidence": [
       "c8",
@@ -519,6 +519,14 @@
       "evidence": [
         "c23"
       ]
+    },
+    {
+      "problem": "A connection that was working starts returning 401.",
+      "why": "Refreshing replaces both tokens. In our test the old access token failed immediately, so any job still holding it breaks.",
+      "next": "Save both new tokens in one step, let only one job refresh at a time, and have the others reload the saved token.",
+      "evidence": [
+        "c12"
+      ]
     }
   ],
   "unknowns": [
@@ -535,20 +543,20 @@
       "find_out": "Ask the review team for the criteria before submitting, or review the Connection Gallery best practices page."
     },
     {
-      "question": "How long an OAuth access token lives. Only refresh behaviour is documented; expires_in appears only in the token-exchange schema.",
-      "find_out": "Log the token response and the first 401 in development, then set refresh timing from that."
+      "question": "How long an OAuth access token lives. It isn’t published, and the token response in our test had no expires_in.",
+      "find_out": "Log the first 401 on a token that hasn’t been refreshed."
     },
     {
-      "question": "Redirect URI validation rules: HTTPS only, localhost exceptions, exact match. Not published; the docs point to oauth.com's general guidance.",
-      "find_out": "Try registering a localhost URI and an http:// URI in a throwaway connection and see what the form accepts."
+      "question": "Whether the redirect address must match exactly, including the path. Not published, and we didn’t test it.",
+      "find_out": "Send an authorize request with a slightly different path and see whether Notion refuses it."
     },
     {
       "question": "Real-world review times. Only Notion's 5-10 business days figure exists; developer reports were not found in this research.",
       "find_out": "Ask in the Notion Devs Slack for recent submission experiences."
     },
     {
-      "question": "Any cap on users, installs or workspaces before review. No number is published. Sources also disagree on setup: the Help Center says new connections are internal first and the build workspace can be switched, while the developer docs say scope and build workspace are fixed.",
-      "find_out": "Check the live Developer portal form for both options, and treat the developer docs as current until the portal shows otherwise."
+      "question": "Any cap on users, installs or workspaces before review. No number is published.",
+      "find_out": "Ask in the Notion Devs Slack before a large launch."
     }
   ],
   "slug": "notion",
@@ -601,6 +609,41 @@
       "by": "agent",
       "what": "Sent a request with a made-up client ID to the sign-in address",
       "result": "The sign-in address responds (HTTP 200)",
+      "ok": true
+    },
+    {
+      "date": "2026-12-23",
+      "by": "both",
+      "what": "Created an OAuth connection for any workspace",
+      "result": "Worked from a personal account with no review. The form says the workspace can’t be changed later",
+      "ok": true
+    },
+    {
+      "date": "2026-12-23",
+      "by": "agent",
+      "what": "Tried two redirect addresses in the form",
+      "result": "http://localhost:4321/callback was accepted. http://example.com/callback was changed to https://",
+      "ok": true
+    },
+    {
+      "date": "2026-12-23",
+      "by": "both",
+      "what": "Approved access and picked one page",
+      "result": "The app could see that one page and nothing else",
+      "ok": true
+    },
+    {
+      "date": "2026-12-23",
+      "by": "agent",
+      "what": "Used the same sign-in code twice",
+      "result": "The second try failed with invalid_grant",
+      "ok": true
+    },
+    {
+      "date": "2026-12-23",
+      "by": "agent",
+      "what": "Refreshed the access",
+      "result": "Both tokens were replaced, the new one worked, and the old access token failed with 401 immediately",
       "ok": true
     }
   ],
@@ -718,7 +761,7 @@
     }
   },
   "review": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "findings": [
       {
         "kind": "Corrected",
@@ -727,6 +770,14 @@
       {
         "kind": "Could not verify",
         "text": "What Notion’s security review checks, and whether listing costs anything."
+      },
+      {
+        "kind": "Tried",
+        "text": "Set up a real OAuth connection and ran it from approval to refresh. Notion accepts http://localhost, needs no review for this, and ends the old access token as soon as you refresh."
+      },
+      {
+        "kind": "Settled",
+        "text": "Notion’s own pages disagreed on whether a connection’s workspace can be changed later. The setup form says it can’t."
       }
     ]
   }

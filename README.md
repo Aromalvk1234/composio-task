@@ -36,6 +36,20 @@ npm run generate -- Airtable  # write a guide straight into the library
 
 To host it on Render, create a Blueprint from this repository. [render.yaml](render.yaml) sets everything up and asks for the keys.
 
+## The problem, and the part this covers
+
+Three things are easy to mix up:
+
+- **Provider app:** the OAuth app registered with Slack, Notion or whoever owns the data. The provider decides who may use it.
+- **Integration:** the developer's own setup, which uses that app's client ID and secret.
+- **User connection:** one person approving access. It only works for people the provider app is allowed to reach.
+
+So a connection can work perfectly for the developer and still fail for everyone else. That is why each guide is organised by how far you can get (just you, test users, the public) and not only by setup steps.
+
+With 6 to 8 hours, I put the effort into evidence and live generation instead of the number of guides. A wrong guide costs a developer more time than a missing one.
+
+**Getting to 100 apps.** No code is written per app, so `npm run generate` can take a list. The two live test guides cost about $0.25 each and took about 80 seconds, which puts 92 more at roughly $23 and two hours, before human review. Keeping them true is the harder part. Next I would re-read sources on a schedule and rewrite a guide when a quote it relies on has changed, send people only the guides with conflicting or forum-only evidence, and move live jobs from the server's memory to a queue.
+
 ## The example guides
 
 | | Apps | Why these |
@@ -75,11 +89,22 @@ Key facts in the eight guides were compared with the providers' docs again, usin
 | In a live test with `pipedrive.com`, 24 of 25 facts were labelled Reported, because Pipedrive's docs are on readme.io | Such a site now counts as official if its name matches and the provider links to it |
 | A live test with `calendly.com` opened another person's AI-written guide, though it cited nothing from it | Sites on free app hosts, including this one, are no longer read |
 
+### One real setup: Notion
+
+A person signed in, accepted the terms, handled the secret and approved access. An AI assistant filled in the form and ran the connection. It took no review, and it answered things Notion's docs left open:
+
+| Before | What happened |
+|---|---|
+| Rules for redirect addresses weren't published | `http://localhost` is accepted; `http://example.com` was changed to `https://` |
+| Notion's pages disagreed on whether a connection's workspace can change later | The setup form says it can't |
+| The docs said refreshing returns new tokens, not what happens to the old one | The old access token fails with a 401 straight away, so two jobs must not refresh at once |
+| Nothing warned about default permissions | The form never asks. Our test connection requested page editing and user emails |
+
 Still unverified: what a Gmail security assessment costs today, Xero's certification checklist, and whether Klaviyo's reviews have restarted.
 
 ## Limitations
 
-- **No provider app was set up from start to finish.** Guides are checked against documentation, not real approvals. The only setup step tested is whether the sign-in address responds.
+- **Only Notion was set up for real**, and only in one workspace. The other guides are checked against documentation, plus a test that the sign-in address responds. No provider review was attempted.
 - **A real quote can still be misread or out of date.** The second pass catches some of this, not all.
 - **Pages behind a login can't be read**, and some public pages fail to load. Each guide's JSON lists the pages that couldn't be read.
 - **Working times are estimates**, and are labelled that way.
