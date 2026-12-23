@@ -35,7 +35,7 @@ export function createBudget({ limit = config.budgetUsd, until = config.paidUnti
   return {
     total: () => ledger.total(),
     async reserve(model, inputChars, maxOutput) {
-      if (!(now() < Date.parse(until))) throw new BudgetError(`Paid use ended on ${until || 'an unset date'}`);
+      if (until !== 'none' && !(now() < Date.parse(until))) throw new BudgetError(`Paid use ended on ${until || 'an unset date'}`);
       const price = priceOf(model);
       if (!price) throw new BudgetError(`No price is known for ${model}, so its cost can't be limited`);
       // Real text is about four characters per token. Assuming two keeps this on the safe side.

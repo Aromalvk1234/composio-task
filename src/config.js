@@ -16,7 +16,7 @@ export const config = {
   redisToken: env.UPSTASH_REDIS_REST_TOKEN || '',
   // Paid providers never spend more than this in total. 0 turns them off.
   budgetUsd: Math.max(0, Number(env.PAID_BUDGET_USD) || 0),
-  // Paid providers stop at the start of this day (UTC), for credit that expires. No date, no paid use.
+  // Paid providers stop at the start of this day (UTC), for credit that expires. Blank means no paid use; "none" means no end date, leaving only the limit above.
   paidUntil: env.PAID_UNTIL || '',
   dailyLimit: Number(env.DAILY_GENERATION_LIMIT || 20),
   hourlyPerVisitor: Number(env.HOURLY_LIMIT_PER_VISITOR || 6),

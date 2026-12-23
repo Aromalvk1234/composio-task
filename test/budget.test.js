@@ -60,4 +60,6 @@ test('stops on the cut-off date, and without a date', async () => {
   await at('2026-12-28T23:59:00Z');
   await assert.rejects(at('2026-12-29T00:00:00Z'), /ended/);
   await assert.rejects(at('2026-12-28', ''), /ended/);
+  await at('2030-01-01', 'none');
+  await assert.rejects(createBudget({ until: 'none', limit: 0.001, file: await temp() }).reserve(M, 100_000, 24_000), /limit/);
 });

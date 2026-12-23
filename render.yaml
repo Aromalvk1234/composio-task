@@ -15,7 +15,7 @@ services:
       - key: PAID_BUDGET_USD
         value: "15"
       - key: PAID_UNTIL
-        value: "2026-12-29"
+        value: "none"
       - key: GEMINI_API_KEY
         sync: false
       - key: NEBIUS_API_KEY
